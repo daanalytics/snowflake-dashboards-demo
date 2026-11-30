@@ -34,7 +34,8 @@ SHOW DATABASES LIKE '%OVERTURE%';
 -- 2. Fill DIM_COUNTRY_SHAPE for the 16 demo countries
 --    ST_SIMPLIFY tolerance is in metres: 2,000 m keeps Europe recognisable
 --    and the GeoJSON small enough for a chart tile. Raise it if tiles get slow.
-SET OVERTURE_DIVISION_AREA = '<OVERTURE_DIVISIONS_DB>.CARTO.DIVISION_AREA';   -- placeholder
+-- Run this SET in the same session before the MERGE (running the MERGE alone gives "invalid identifier '$OVERTURE_DIVISION_AREA'").
+SET OVERTURE_DIVISION_AREA = 'OVERTURE_DIVISIONS_DB.CARTO.DIVISION_AREA';
 
 MERGE INTO DIM_COUNTRY_SHAPE t
 USING (
