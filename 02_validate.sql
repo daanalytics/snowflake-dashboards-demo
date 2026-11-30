@@ -1,0 +1,84 @@
+/* =====================================================================
+   DaAnalytics | Snowflake Dashboards demo: validation queries
+   Run after 01_setup_demo_data.sql. Keep the results: you will paste them
+   into the last Cortex Code prompt so CoCo checks its tiles against them.
+   ===================================================================== */
+USE ROLE DASH_DEMO_ROLE;
+USE WAREHOUSE DASH_DEMO_WH;
+USE SCHEMA DASH_DEMO_DB.SALES;
+
+-- 1. Row counts
+SELECT 'DIM_DATE' AS T, COUNT(*) AS N FROM DIM_DATE
+UNION ALL SELECT 'DIM_GEOGRAPHY', COUNT(*) FROM DIM_GEOGRAPHY
+UNION ALL SELECT 'DIM_STORE',     COUNT(*) FROM DIM_STORE
+UNION ALL SELECT 'DIM_PRODUCT',   COUNT(*) FROM DIM_PRODUCT
+UNION ALL SELECT 'DIM_CUSTOMER',  COUNT(*) FROM DIM_CUSTOMER
+UNION ALL SELECT 'FACT_SALES',    COUNT(*) FROM FACT_SALES
+UNION ALL SELECT 'V_SALES',       COUNT(*) FROM V_SALES;   -- must equal FACT_SALES
+
+-- 2. Headline KPIs per year (reference numbers for the scorecards)
+SELECT YEAR_NUM,
+       COUNT(DISTINCT ORDER_ID)                          AS ORDERS,
+       COUNT(*)                                          AS ORDER_LINES,
+       ROUND(SUM(NET_AMOUNT))                            AS NET_REVENUE,
+       ROUND(SUM(MARGIN_AMOUNT) / SUM(NET_AMOUNT) * 100, 1) AS GROSS_MARGIN_PCT,
+       ROUND(SUM(NET_AMOUNT) / COUNT(DISTINCT ORDER_ID), 2) AS AVG_ORDER_VALUE,
+       ROUND(SUM(RETURNED_AMOUNT) / SUM(NET_AMOUNT) * 100, 1) AS RETURN_RATE_PCT
+FROM V_SALES
+GROUP BY YEAR_NUM
+ORDER BY YEAR_NUM;
+
+-- 3. Default dashboard period: last 12 months (2025-11-01 .. 2026-10-31)
+SELECT ROUND(SUM(NET_AMOUNT))                            AS NET_REVENUE_L12M,
+       COUNT(DISTINCT ORDER_ID)                          AS ORDERS_L12M,
+       ROUND(SUM(MARGIN_AMOUNT) / SUM(NET_AMOUNT) * 100, 1) AS GROSS_MARGIN_PCT_L12M
+FROM V_SALES
+WHERE ORDER_DATE BETWEEN '2025-11-01' AND '2026-10-31';
+
+-- 4. Drill-down consistency: every geo level must add up to the same total
+SELECT 'region' AS LVL, SUM(R) AS TOTAL FROM (SELECT SALES_REGION, SUM(NET_AMOUNT) R FROM V_SALES GROUP BY 1)
+UNION ALL SELECT 'country', SUM(R) FROM (SELECT COUNTRY_NAME, SUM(NET_AMOUNT) R FROM V_SALES GROUP BY 1)
+UNION ALL SELECT 'province', SUM(R) FROM (SELECT COUNTRY_NAME, PROVINCE, SUM(NET_AMOUNT) R FROM V_SALES GROUP BY 1, 2)
+UNION ALL SELECT 'city', SUM(R) FROM (SELECT CITY, SUM(NET_AMOUNT) R FROM V_SALES GROUP BY 1);
+
+-- 5. Revenue by region and year
+SELECT SALES_REGION, YEAR_NUM, ROUND(SUM(NET_AMOUNT)) AS NET_REVENUE
+FROM V_SALES GROUP BY 1, 2 ORDER BY 1, 2;
+
+/* ---------- Story checks ---------- */
+
+-- Story 1: Black Friday spike (daily revenue around BF 2025)
+SELECT ORDER_DATE, DAY_NAME, ROUND(SUM(NET_AMOUNT)) AS NET_REVENUE
+FROM V_SALES
+WHERE ORDER_DATE BETWEEN '2025-11-20' AND '2025-12-05'
+GROUP BY 1, 2 ORDER BY 1;
+
+-- Story 2: Germany Electronics stock-out (expect a clear dip in 2026-05 and 2026-06)
+SELECT YEAR_MONTH, ROUND(SUM(NET_AMOUNT)) AS NET_REVENUE
+FROM V_SALES
+WHERE COUNTRY_CODE = 'DE' AND CATEGORY = 'Electronics' AND YEAR_NUM = 2026
+GROUP BY 1 ORDER BY 1;
+
+-- Story 3: Nordics growth (expect much higher YoY growth in 2025 than other regions)
+SELECT SALES_REGION,
+       ROUND(SUM(IFF(YEAR_NUM = 2024, NET_AMOUNT, 0))) AS REV_2024,
+       ROUND(SUM(IFF(YEAR_NUM = 2025, NET_AMOUNT, 0))) AS REV_2025,
+       ROUND((SUM(IFF(YEAR_NUM = 2025, NET_AMOUNT, 0)) / NULLIF(SUM(IFF(YEAR_NUM = 2024, NET_AMOUNT, 0)), 0) - 1) * 100, 1) AS YOY_PCT
+FROM V_SALES GROUP BY 1 ORDER BY YOY_PCT DESC;
+
+-- Story 4: Spain margin squeeze from July 2026
+SELECT COUNTRY_NAME, YEAR_QUARTER,
+       ROUND(AVG(DISCOUNT_PCT) * 100, 1)                    AS AVG_DISCOUNT_PCT,
+       ROUND(SUM(MARGIN_AMOUNT) / SUM(NET_AMOUNT) * 100, 1)   AS GROSS_MARGIN_PCT
+FROM V_SALES
+WHERE COUNTRY_CODE IN ('ES', 'PT') AND YEAR_NUM = 2026
+GROUP BY 1, 2 ORDER BY 1, 2;
+
+-- Story 5: Benelux Black Friday 2025 Electronics margin (expect negative)
+SELECT SALES_REGION,
+       ROUND(SUM(NET_AMOUNT))    AS NET_REVENUE,
+       ROUND(SUM(MARGIN_AMOUNT)) AS MARGIN
+FROM V_SALES
+WHERE CATEGORY = 'Electronics'
+  AND ORDER_DATE BETWEEN '2025-11-24' AND '2025-12-01'
+GROUP BY 1 ORDER BY 3;

@@ -1,0 +1,31 @@
+# macOS / editors
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# Snowflake CLI / connector config and credentials (never commit)
+.snowflake/
+connections.toml
+config.toml
+*.p8
+*.pem
+.env
+.env.*
+
+# Downloaded source data (CBS GeoPackages, zips, exports)
+*.gpkg
+*.gpkg.gz
+*.zip
+data/
+downloads/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Logs and scratch
+*.log
+scratch/
+tmp/
