@@ -1,0 +1,3102 @@
+{
+  "hierarchies": {
+    "location_levels": {
+      "label": "Geography",
+      "levels": [
+        {
+          "id": "region",
+          "label": "Sales Region",
+          "key": {
+            "expr": "SALES_REGION",
+            "type": "STRING"
+          },
+          "display": "SALES_REGION",
+          "group_by": [
+            "SALES_REGION"
+          ]
+        },
+        {
+          "id": "country",
+          "label": "Country",
+          "key": {
+            "expr": "COUNTRY_NAME",
+            "type": "STRING"
+          },
+          "display": "COUNTRY_NAME",
+          "group_by": [
+            "COUNTRY_NAME"
+          ]
+        },
+        {
+          "id": "city",
+          "label": "City",
+          "key": {
+            "expr": "CITY",
+            "type": "STRING"
+          },
+          "display": "CITY",
+          "group_by": [
+            "CITY"
+          ]
+        }
+      ]
+    },
+    "geo": {
+      "label": "Geography",
+      "levels": [
+        {
+          "id": "region",
+          "label": "Sales Region",
+          "key": {
+            "expr": "SALES_REGION",
+            "type": "STRING"
+          },
+          "display": "SALES_REGION",
+          "group_by": [
+            "SALES_REGION"
+          ]
+        },
+        {
+          "id": "country",
+          "label": "Country",
+          "key": {
+            "expr": "COUNTRY_NAME",
+            "type": "STRING"
+          },
+          "display": "COUNTRY_NAME",
+          "group_by": [
+            "COUNTRY_NAME"
+          ]
+        },
+        {
+          "id": "province",
+          "label": "Province",
+          "key": {
+            "expr": "PROVINCE",
+            "type": "STRING"
+          },
+          "display": "PROVINCE",
+          "group_by": [
+            "PROVINCE"
+          ]
+        },
+        {
+          "id": "city",
+          "label": "City",
+          "key": {
+            "expr": "CITY",
+            "type": "STRING"
+          },
+          "display": "CITY",
+          "group_by": [
+            "CITY"
+          ]
+        }
+      ],
+      "default_values": [
+        {
+          "depth": 0,
+          "path": []
+        }
+      ]
+    },
+    "product": {
+      "label": "Product",
+      "levels": [
+        {
+          "id": "category",
+          "label": "Category",
+          "key": {
+            "expr": "CATEGORY",
+            "type": "STRING"
+          },
+          "display": "CATEGORY",
+          "group_by": [
+            "CATEGORY"
+          ]
+        },
+        {
+          "id": "subcategory",
+          "label": "Subcategory",
+          "key": {
+            "expr": "SUBCATEGORY",
+            "type": "STRING"
+          },
+          "display": "SUBCATEGORY",
+          "group_by": [
+            "SUBCATEGORY"
+          ]
+        },
+        {
+          "id": "brand",
+          "label": "Brand",
+          "key": {
+            "expr": "SUBCATEGORY || ' | ' || BRAND",
+            "type": "STRING"
+          },
+          "display": "BRAND",
+          "group_by": [
+            "SUBCATEGORY || ' | ' || BRAND",
+            "BRAND"
+          ]
+        },
+        {
+          "id": "product",
+          "label": "Product",
+          "key": {
+            "expr": "PRODUCT_NAME",
+            "type": "STRING"
+          },
+          "display": "PRODUCT_NAME",
+          "group_by": [
+            "PRODUCT_NAME"
+          ]
+        }
+      ],
+      "default_values": [
+        {
+          "depth": 0
+        }
+      ]
+    },
+    "time": {
+      "label": "Period",
+      "levels": [
+        {
+          "id": "year",
+          "label": "Year",
+          "key": {
+            "expr": "YEAR_NUM",
+            "type": "NUMBER"
+          },
+          "display": "YEAR_NUM",
+          "group_by": [
+            "YEAR_NUM"
+          ]
+        },
+        {
+          "id": "quarter",
+          "label": "Quarter",
+          "key": {
+            "expr": "YEAR_QUARTER",
+            "type": "STRING"
+          },
+          "display": "YEAR_QUARTER",
+          "group_by": [
+            "YEAR_QUARTER"
+          ]
+        },
+        {
+          "id": "month",
+          "label": "Month",
+          "key": {
+            "expr": "YEAR_MONTH",
+            "type": "STRING"
+          },
+          "display": "YEAR_MONTH",
+          "group_by": [
+            "YEAR_MONTH"
+          ]
+        }
+      ],
+      "default_values": [
+        {
+          "depth": 0
+        }
+      ]
+    },
+    "nl_geo": {
+      "label": "Nederland",
+      "levels": [
+        {
+          "id": "provincie",
+          "label": "Provincie",
+          "key": {
+            "expr": "NL_PROVINCIE_CODE",
+            "type": "STRING"
+          },
+          "display": "NL_PROVINCIE_NAAM",
+          "group_by": [
+            "NL_PROVINCIE_CODE",
+            "NL_PROVINCIE_NAAM"
+          ]
+        },
+        {
+          "id": "gemeente",
+          "label": "Gemeente",
+          "key": {
+            "expr": "NL_GEMEENTE_CODE",
+            "type": "STRING"
+          },
+          "display": "NL_GEMEENTE_NAAM",
+          "group_by": [
+            "NL_GEMEENTE_CODE",
+            "NL_GEMEENTE_NAAM"
+          ]
+        }
+      ]
+    }
+  },
+  "spec_version": 2,
+  "spec_revision": 18,
+  "scopes": {
+    "month_brush": {},
+    "heat_cell": {
+      "parent": "month_brush"
+    },
+    "time_drill": {
+      "parent": "heat_cell"
+    },
+    "product_drill": {},
+    "product_tree": {},
+    "category_highlight": {},
+    "geo_drill": {},
+    "chan_from_bar": {}
+  },
+  "version": 2,
+  "title": "DaAnalytics Sales Explorer",
+  "tabs": [
+    {
+      "tab_id": "tab-0",
+      "title": "Overview",
+      "tiles": [
+        {
+          "tile_id": "overview-intro",
+          "type": "text",
+          "text": "This dashboard shows net revenue, gross margin, orders and returns (EUR) from V_SALES, calculated exactly as defined in the SV_SALES semantic view and narrowed by the filters above. Click a region bar to filter every tile to that region, drag across months on the line or click a heatmap cell to narrow the other Overview tiles, and click the period bars to drill from year to quarter to month."
+        },
+        {
+          "scope": "heat_cell",
+          "tile_id": "kpi-net-revenue",
+          "title": "Net Revenue",
+          "description": "SUM(NET_AMOUNT): gross minus discount, returns not deducted (SV_SALES net_revenue).",
+          "type": "chart",
+          "spec": {
+            "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+            "data": {
+              "name": "values"
+            },
+            "usermeta": {
+              "snowflake": {
+                "chartType": "scorecard",
+                "scorecardConfig": {
+                  "currentColumn": "REVENUE_EUR",
+                  "labelField": "",
+                  "format": "decimal",
+                  "decimals": 0,
+                  "abbreviate": true,
+                  "deltaColorMode": "increasesBetter",
+                  "comparisonMode": "manual",
+                  "comparisonEnabled": false,
+                  "sparklineEnabled": false,
+                  "labelEnabled": false,
+                  "prefix": "€ "
+                }
+              }
+            }
+          },
+          "datasources": [
+            "ds-kpis"
+          ]
+        },
+        {
+          "scope": "heat_cell",
+          "tile_id": "kpi-gross-margin",
+          "title": "Gross Margin %",
+          "description": "Gross margin / net revenue × 100 (SV_SALES gross_margin_pct).",
+          "type": "chart",
+          "spec": {
+            "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+            "data": {
+              "name": "values"
+            },
+            "usermeta": {
+              "snowflake": {
+                "chartType": "scorecard",
+                "scorecardConfig": {
+                  "currentColumn": "MARGIN_PCT",
+                  "labelField": "",
+                  "format": "decimal",
+                  "decimals": 1,
+                  "abbreviate": false,
+                  "deltaColorMode": "increasesBetter",
+                  "comparisonMode": "manual",
+                  "comparisonEnabled": false,
+                  "sparklineEnabled": false,
+                  "labelEnabled": false,
+                  "suffix": "%"
+                }
+              }
+            }
+          },
+          "datasources": [
+            "ds-kpis"
+          ]
+        },
+        {
+          "scope": "heat_cell",
+          "tile_id": "kpi-orders",
+          "title": "Orders",
+          "description": "COUNT(DISTINCT ORDER_ID) (SV_SALES orders).",
+          "type": "chart",
+          "spec": {
+            "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+            "data": {
+              "name": "values"
+            },
+            "usermeta": {
+              "snowflake": {
+                "chartType": "scorecard",
+                "scorecardConfig": {
+                  "currentColumn": "ORDERS",
+                  "labelField": "",
+                  "format": "decimal",
+                  "decimals": 0,
+                  "abbreviate": true,
+                  "deltaColorMode": "increasesBetter",
+                  "comparisonMode": "manual",
+                  "comparisonEnabled": false,
+                  "sparklineEnabled": false,
+                  "labelEnabled": false
+                }
+              }
+            }
+          },
+          "datasources": [
+            "ds-kpis"
+          ]
+        },
+        {
+          "scope": "heat_cell",
+          "tile_id": "kpi-aov",
+          "title": "Avg Order Value",
+          "description": "Net revenue / orders (SV_SALES avg_order_value).",
+          "type": "chart",
+          "spec": {
+            "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+            "data": {
+              "name": "values"
+            },
+            "usermeta": {
+              "snowflake": {
+                "chartType": "scorecard",
+                "scorecardConfig": {
+                  "currentColumn": "AOV_EUR",
+                  "labelField": "",
+                  "format": "decimal",
+                  "decimals": 0,
+                  "abbreviate": false,
+                  "deltaColorMode": "increasesBetter",
+                  "comparisonMode": "manual",
+                  "comparisonEnabled": false,
+                  "sparklineEnabled": false,
+                  "labelEnabled": false,
+                  "prefix": "€ "
+                }
+              }
+            }
+          },
+          "datasources": [
+            "ds-kpis"
+          ]
+        },
+        {
+          "scope": "heat_cell",
+          "tile_id": "kpi-return-rate",
+          "title": "Return Rate %",
+          "description": "Returned amount / net revenue × 100 (SV_SALES return_rate_pct).",
+          "type": "chart",
+          "spec": {
+            "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+            "data": {
+              "name": "values"
+            },
+            "usermeta": {
+              "snowflake": {
+                "chartType": "scorecard",
+                "scorecardConfig": {
+                  "currentColumn": "RETURN_PCT",
+                  "labelField": "",
+                  "format": "decimal",
+                  "decimals": 1,
+                  "abbreviate": false,
+                  "deltaColorMode": "decreasesBetter",
+                  "comparisonMode": "manual",
+                  "comparisonEnabled": false,
+                  "sparklineEnabled": false,
+                  "labelEnabled": false,
+                  "suffix": "%"
+                }
+              }
+            }
+          },
+          "datasources": [
+            "ds-kpis"
+          ]
+        },
+        {
+          "tile_id": "monthly-revenue",
+          "title": "Net revenue by month",
+          "description": "This year = SUM(NET_AMOUNT) in the selected dates. Previous year = SUM(NET_AMOUNT) of ORDER_DATE + 1 year in the selected dates, the SV_SALES net_revenue_ly definition.",
+          "type": "chart",
+          "spec": {
+            "mark": "line",
+            "encoding": {
+              "x": {
+                "field": "MONTH_START",
+                "type": "temporal",
+                "title": "Month"
+              },
+              "y": {
+                "field": "REVENUE_EUR",
+                "type": "quantitative",
+                "title": "Net revenue (EUR)"
+              },
+              "color": {
+                "field": "SERIES",
+                "type": "nominal",
+                "title": null,
+                "scale": {
+                  "domain": [
+                    "This year",
+                    "Previous year"
+                  ],
+                  "range": [
+                    "#1f6fb4",
+                    "#a9c9e8"
+                  ]
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "MONTH_START",
+                  "type": "temporal"
+                },
+                {
+                  "field": "SERIES",
+                  "type": "nominal"
+                },
+                {
+                  "field": "REVENUE_EUR",
+                  "type": "quantitative",
+                  "format": ",.0f"
+                }
+              ]
+            }
+          },
+          "datasources": [
+            "ds-monthly"
+          ],
+          "interactions": [
+            {
+              "trigger": "select",
+              "fields": [
+                "MONTH_START"
+              ],
+              "operator": "set_filter",
+              "targets": [
+                {
+                  "scope": "month_brush",
+                  "fields": [
+                    "MONTH_START"
+                  ],
+                  "filter": "month_start"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "scope": "heat_cell",
+          "interactions": [
+            {
+              "trigger": "select",
+              "fields": [
+                "SALES_REGION"
+              ],
+              "operator": "set_filter",
+              "targets": [
+                {
+                  "fields": [
+                    "SALES_REGION"
+                  ],
+                  "filter": "location_region"
+                }
+              ]
+            }
+          ],
+          "tile_id": "revenue-by-region",
+          "title": "Net revenue by sales region",
+          "type": "chart",
+          "spec": {
+            "mark": "bar",
+            "encoding": {
+              "y": {
+                "field": "SALES_REGION",
+                "type": "nominal",
+                "sort": "-x",
+                "title": "Sales region"
+              },
+              "x": {
+                "field": "REVENUE_EUR",
+                "type": "quantitative",
+                "title": "Net revenue (EUR)"
+              },
+              "tooltip": [
+                {
+                  "field": "SALES_REGION",
+                  "type": "nominal"
+                },
+                {
+                  "field": "REVENUE_EUR",
+                  "type": "quantitative",
+                  "format": ",.0f"
+                },
+                {
+                  "field": "MARGIN_PCT",
+                  "type": "quantitative",
+                  "format": ".1f"
+                }
+              ]
+            }
+          },
+          "datasources": [
+            "ds-region"
+          ]
+        },
+        {
+          "scope": "month_brush",
+          "tile_id": "revenue-heatmap",
+          "title": "Net revenue by weekday and month",
+          "type": "chart",
+          "spec": {
+            "mark": "rect",
+            "encoding": {
+              "x": {
+                "field": "YEAR_MONTH",
+                "type": "ordinal",
+                "title": "Month"
+              },
+              "y": {
+                "field": "DAY_NAME",
+                "type": "ordinal",
+                "title": "Weekday",
+                "sort": {
+                  "field": "DAY_OF_WEEK_ISO",
+                  "op": "min"
+                }
+              },
+              "color": {
+                "field": "REVENUE_EUR",
+                "type": "quantitative",
+                "title": "Net revenue (EUR)"
+              },
+              "tooltip": [
+                {
+                  "field": "YEAR_MONTH",
+                  "type": "ordinal"
+                },
+                {
+                  "field": "DAY_NAME",
+                  "type": "nominal"
+                },
+                {
+                  "field": "REVENUE_EUR",
+                  "type": "quantitative",
+                  "format": ",.0f"
+                }
+              ]
+            }
+          },
+          "datasources": [
+            "ds-heatmap"
+          ],
+          "interactions": [
+            {
+              "trigger": "select",
+              "fields": [
+                "DAY_NAME",
+                "YEAR_MONTH"
+              ],
+              "operator": "set_filter",
+              "targets": [
+                {
+                  "scope": "heat_cell",
+                  "fields": [
+                    "DAY_NAME",
+                    "YEAR_MONTH"
+                  ],
+                  "filter": "weekday_month"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tile_id": "revenue-by-period",
+          "type": "chart",
+          "title": "Net revenue by period",
+          "datasources": [
+            "ds-period"
+          ],
+          "scope": "time_drill",
+          "spec": {
+            "mark": "bar",
+            "encoding": {
+              "x": {
+                "field": "LEVEL_LABEL",
+                "type": "nominal",
+                "sort": null,
+                "title": "Period"
+              },
+              "y": {
+                "field": "REVENUE_EUR",
+                "type": "quantitative",
+                "title": "Net revenue (EUR)"
+              },
+              "tooltip": [
+                {
+                  "field": "LEVEL_LABEL",
+                  "type": "nominal"
+                },
+                {
+                  "field": "REVENUE_EUR",
+                  "type": "quantitative",
+                  "format": ",.0f"
+                },
+                {
+                  "field": "ORDERS",
+                  "type": "quantitative",
+                  "format": ","
+                }
+              ]
+            }
+          },
+          "interactions": [
+            {
+              "trigger": "select",
+              "fields": [
+                "LEVEL_KEY"
+              ],
+              "operator": "drill_down",
+              "targets": [
+                {
+                  "scope": "time_drill",
+                  "fields": [
+                    "LEVEL_KEY"
+                  ],
+                  "hierarchy": "time"
+                }
+              ]
+            },
+            {
+              "trigger": "select_hierarchy_level",
+              "operator": "drill_up",
+              "targets": [
+                {
+                  "scope": "time_drill",
+                  "hierarchy": "time"
+                }
+              ]
+            },
+            {
+              "trigger": "select_hierarchy_level",
+              "operator": "set_hierarchy_level",
+              "targets": [
+                {
+                  "scope": "time_drill",
+                  "hierarchy": "time"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tab_id": "geography",
+      "title": "Geography",
+      "tiles": [
+        {
+          "tile_id": "revenue-by-country",
+          "type": "chart",
+          "title": "Net Revenue by Country (EUR)",
+          "datasources": [
+            "ds-country"
+          ],
+          "spec": {
+            "mark": "bar",
+            "encoding": {
+              "y": {
+                "field": "COUNTRY_NAME",
+                "type": "nominal",
+                "sort": "-x"
+              },
+              "x": {
+                "field": "REVENUE_EUR",
+                "type": "quantitative"
+              },
+              "tooltip": [
+                {
+                  "field": "COUNTRY_NAME",
+                  "type": "nominal"
+                },
+                {
+                  "field": "REVENUE_EUR",
+                  "type": "quantitative"
+                },
+                {
+                  "field": "MARGIN_PCT",
+                  "type": "quantitative"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "tile_id": "city-points",
+          "type": "chart",
+          "title": "Cities by Location (size = net revenue)",
+          "description": "Scatter of CITY_LONGITUDE × CITY_LATITUDE (customer delivery city); not a basemap.",
+          "datasources": [
+            "ds-city"
+          ],
+          "spec": {
+            "mark": "point",
+            "encoding": {
+              "x": {
+                "field": "CITY_LONGITUDE",
+                "type": "quantitative",
+                "scale": {
+                  "zero": false
+                },
+                "title": "Longitude"
+              },
+              "y": {
+                "field": "CITY_LATITUDE",
+                "type": "quantitative",
+                "scale": {
+                  "zero": false
+                },
+                "title": "Latitude"
+              },
+              "size": {
+                "field": "REVENUE_EUR",
+                "type": "quantitative"
+              },
+              "color": {
+                "field": "SALES_REGION",
+                "type": "nominal"
+              },
+              "tooltip": [
+                {
+                  "field": "CITY",
+                  "type": "nominal"
+                },
+                {
+                  "field": "COUNTRY_NAME",
+                  "type": "nominal"
+                },
+                {
+                  "field": "REVENUE_EUR",
+                  "type": "quantitative"
+                },
+                {
+                  "field": "MARGIN_PCT",
+                  "type": "quantitative"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "tile_id": "city-table",
+          "type": "table",
+          "title": "City Performance",
+          "datasources": [
+            "ds-city"
+          ],
+          "spec": {
+            "columns": [
+              {
+                "field": "SALES_REGION"
+              },
+              {
+                "field": "COUNTRY_NAME"
+              },
+              {
+                "field": "CITY"
+              },
+              {
+                "field": "CITY_LATITUDE"
+              },
+              {
+                "field": "CITY_LONGITUDE"
+              },
+              {
+                "field": "REVENUE_EUR",
+                "format": {
+                  "number": {
+                    "precision": 0,
+                    "thousands_sep": true
+                  }
+                }
+              },
+              {
+                "field": "MARGIN_PCT",
+                "format": {
+                  "number": {
+                    "precision": 1,
+                    "thousands_sep": true
+                  }
+                }
+              },
+              {
+                "field": "ORDERS",
+                "format": {
+                  "number": {
+                    "precision": 0,
+                    "thousands_sep": true
+                  }
+                }
+              },
+              {
+                "field": "AOV_EUR",
+                "format": {
+                  "number": {
+                    "precision": 0,
+                    "thousands_sep": true
+                  }
+                }
+              },
+              {
+                "field": "RETURN_PCT",
+                "format": {
+                  "number": {
+                    "precision": 1,
+                    "thousands_sep": true
+                  }
+                }
+              },
+              {
+                "field": "DISCOUNT_PCT",
+                "format": {
+                  "number": {
+                    "precision": 1,
+                    "thousands_sep": true
+                  }
+                }
+              }
+            ],
+            "sort": [
+              {
+                "field": "REVENUE_EUR",
+                "direction": "desc"
+              }
+            ]
+          }
+        },
+        {
+          "tile_id": "geo-drill",
+          "type": "chart",
+          "title": "Net revenue and margin % by geography",
+          "description": "Bar = net revenue (EUR), colour = gross margin % (SV_SALES). Click a bar to drill region → country → province → city; use the breadcrumb to go back.",
+          "datasources": [
+            "ds-geo-drill"
+          ],
+          "scope": "geo_drill",
+          "spec": {
+            "mark": "bar",
+            "encoding": {
+              "y": {
+                "field": "LEVEL_LABEL",
+                "type": "nominal",
+                "sort": "-x",
+                "title": "Geography"
+              },
+              "x": {
+                "field": "REVENUE_EUR",
+                "type": "quantitative",
+                "title": "Net revenue (EUR)"
+              },
+              "color": {
+                "field": "MARGIN_PCT",
+                "type": "quantitative",
+                "title": "Gross margin %"
+              },
+              "tooltip": [
+                {
+                  "field": "LEVEL_LABEL",
+                  "type": "nominal"
+                },
+                {
+                  "field": "REVENUE_EUR",
+                  "type": "quantitative",
+                  "format": ",.0f",
+                  "title": "Net revenue (EUR)"
+                },
+                {
+                  "field": "MARGIN_PCT",
+                  "type": "quantitative",
+                  "format": ".1f",
+                  "title": "Gross margin %"
+                }
+              ]
+            }
+          },
+          "interactions": [
+            {
+              "trigger": "select",
+              "fields": [
+                "LEVEL_KEY"
+              ],
+              "operator": "drill_down",
+              "targets": [
+                {
+                  "scope": "geo_drill",
+                  "fields": [
+                    "LEVEL_KEY"
+                  ],
+                  "hierarchy": "geo"
+                }
+              ]
+            },
+            {
+              "trigger": "select_hierarchy_level",
+              "operator": "drill_up",
+              "targets": [
+                {
+                  "scope": "geo_drill",
+                  "hierarchy": "geo"
+                }
+              ]
+            },
+            {
+              "trigger": "select_hierarchy_level",
+              "operator": "set_hierarchy_level",
+              "targets": [
+                {
+                  "scope": "geo_drill",
+                  "hierarchy": "geo"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tile_id": "channel-by-country",
+          "type": "chart",
+          "title": "Store vs online by country",
+          "datasources": [
+            "ds-channel-country"
+          ],
+          "spec": {
+            "mark": "bar",
+            "encoding": {
+              "y": {
+                "field": "COUNTRY_NAME",
+                "type": "nominal",
+                "sort": "-x",
+                "title": "Country"
+              },
+              "x": {
+                "field": "REVENUE_EUR",
+                "type": "quantitative",
+                "aggregate": "sum",
+                "stack": "zero",
+                "title": "Net revenue (EUR)"
+              },
+              "color": {
+                "field": "CHANNEL",
+                "type": "nominal",
+                "title": "Channel"
+              },
+              "tooltip": [
+                {
+                  "field": "COUNTRY_NAME",
+                  "type": "nominal"
+                },
+                {
+                  "field": "CHANNEL",
+                  "type": "nominal"
+                },
+                {
+                  "field": "REVENUE_EUR",
+                  "type": "quantitative",
+                  "format": ",.0f",
+                  "title": "Net revenue (EUR)"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "tile_id": "country-quarter-heatmap",
+          "type": "chart",
+          "title": "Net revenue growth by country and quarter",
+          "description": "Colour = net revenue (EUR) per country and quarter.",
+          "datasources": [
+            "ds-country-quarter"
+          ],
+          "spec": {
+            "mark": "rect",
+            "encoding": {
+              "x": {
+                "field": "YEAR_QUARTER",
+                "type": "ordinal",
+                "title": "Quarter"
+              },
+              "y": {
+                "field": "COUNTRY_NAME",
+                "type": "nominal",
+                "title": "Country"
+              },
+              "color": {
+                "field": "REVENUE_EUR",
+                "type": "quantitative",
+                "title": "Net revenue (EUR)"
+              },
+              "tooltip": [
+                {
+                  "field": "COUNTRY_NAME",
+                  "type": "nominal"
+                },
+                {
+                  "field": "YEAR_QUARTER",
+                  "type": "ordinal"
+                },
+                {
+                  "field": "REVENUE_EUR",
+                  "type": "quantitative",
+                  "format": ",.0f",
+                  "title": "Net revenue (EUR)"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "tile_id": "top-cities",
+          "type": "table",
+          "title": "Top 25 cities",
+          "description": "YoY growth % = (net revenue − net revenue same period last year) / last year × 100, as SV_SALES yoy_net_revenue_pct (last year = ORDER_DATE + 1 year within the date filter). SV_SALES does not define YoY by channel; with the Channel filter set, both years use only that channel.",
+          "datasources": [
+            "ds-top-cities"
+          ],
+          "spec": {
+            "columns": [
+              {
+                "field": "SALES_REGION"
+              },
+              {
+                "field": "COUNTRY_NAME"
+              },
+              {
+                "field": "CITY"
+              },
+              {
+                "field": "REVENUE_EUR",
+                "format": {
+                  "number": {
+                    "precision": 0,
+                    "thousands_sep": true
+                  }
+                }
+              },
+              {
+                "field": "YOY_PCT",
+                "format": {
+                  "number": {
+                    "precision": 1,
+                    "thousands_sep": true
+                  }
+                }
+              },
+              {
+                "field": "MARGIN_PCT",
+                "format": {
+                  "number": {
+                    "precision": 1,
+                    "thousands_sep": true
+                  }
+                }
+              },
+              {
+                "field": "ORDERS",
+                "format": {
+                  "number": {
+                    "precision": 0,
+                    "thousands_sep": true
+                  }
+                }
+              },
+              {
+                "field": "RETURN_PCT",
+                "format": {
+                  "number": {
+                    "precision": 1,
+                    "thousands_sep": true
+                  }
+                }
+              }
+            ],
+            "sort": [
+              {
+                "field": "REVENUE_EUR",
+                "direction": "desc"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tab_id": "products",
+      "title": "Products",
+      "tiles": [
+        {
+          "tile_id": "revenue-by-category",
+          "type": "chart",
+          "title": "Net Revenue by Category (EUR)",
+          "datasources": [
+            "ds-category"
+          ],
+          "spec": {
+            "mark": "bar",
+            "encoding": {
+              "y": {
+                "field": "CATEGORY",
+                "type": "nominal",
+                "sort": "-x"
+              },
+              "x": {
+                "field": "REVENUE_EUR",
+                "type": "quantitative"
+              },
+              "tooltip": [
+                {
+                  "field": "CATEGORY",
+                  "type": "nominal"
+                },
+                {
+                  "field": "REVENUE_EUR",
+                  "type": "quantitative"
+                },
+                {
+                  "field": "MARGIN_PCT",
+                  "type": "quantitative"
+                }
+              ]
+            }
+          },
+          "interactions": [
+            {
+              "trigger": "select",
+              "fields": [
+                "CATEGORY"
+              ],
+              "operator": "set_selection",
+              "targets": [
+                {
+                  "scope": "category_highlight",
+                  "fields": [
+                    "CATEGORY"
+                  ],
+                  "selection": "CATEGORY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tile_id": "margin-by-subcategory",
+          "type": "chart",
+          "title": "Gross Margin % by Subcategory",
+          "datasources": [
+            "ds-subcategory"
+          ],
+          "spec": {
+            "mark": "bar",
+            "encoding": {
+              "y": {
+                "field": "SUBCATEGORY",
+                "type": "nominal",
+                "sort": "-x"
+              },
+              "x": {
+                "field": "MARGIN_PCT",
+                "type": "quantitative"
+              },
+              "tooltip": [
+                {
+                  "field": "SUBCATEGORY",
+                  "type": "nominal"
+                },
+                {
+                  "field": "MARGIN_PCT",
+                  "type": "quantitative"
+                },
+                {
+                  "field": "REVENUE_EUR",
+                  "type": "quantitative"
+                }
+              ]
+            }
+          },
+          "scope": "category_highlight"
+        },
+        {
+          "tile_id": "product-drill",
+          "type": "chart",
+          "title": "Net revenue and margin % by product",
+          "description": "Bar length = net revenue (EUR); color = gross margin % (SV_SALES definitions).",
+          "datasources": [
+            "ds-product-drill"
+          ],
+          "scope": "product_drill",
+          "spec": {
+            "mark": "bar",
+            "encoding": {
+              "y": {
+                "field": "LEVEL_LABEL",
+                "type": "nominal",
+                "sort": "-x",
+                "title": "Product"
+              },
+              "x": {
+                "field": "REVENUE_EUR",
+                "type": "quantitative",
+                "title": "Net revenue (EUR)"
+              },
+              "color": {
+                "field": "MARGIN_PCT",
+                "type": "quantitative",
+                "title": "Gross margin %"
+              },
+              "tooltip": [
+                {
+                  "field": "LEVEL_LABEL",
+                  "type": "nominal"
+                },
+                {
+                  "field": "REVENUE_EUR",
+                  "type": "quantitative",
+                  "format": ",.0f"
+                },
+                {
+                  "field": "MARGIN_PCT",
+                  "type": "quantitative",
+                  "format": ".1f"
+                }
+              ]
+            }
+          },
+          "interactions": [
+            {
+              "trigger": "select",
+              "fields": [
+                "LEVEL_KEY"
+              ],
+              "operator": "drill_down",
+              "targets": [
+                {
+                  "scope": "product_drill",
+                  "fields": [
+                    "LEVEL_KEY"
+                  ],
+                  "hierarchy": "product"
+                }
+              ]
+            },
+            {
+              "trigger": "select_hierarchy_level",
+              "operator": "drill_up",
+              "targets": [
+                {
+                  "scope": "product_drill",
+                  "hierarchy": "product"
+                }
+              ]
+            },
+            {
+              "trigger": "select_hierarchy_level",
+              "operator": "set_hierarchy_level",
+              "targets": [
+                {
+                  "scope": "product_drill",
+                  "hierarchy": "product"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tile_id": "product-tree",
+          "type": "table",
+          "title": "Product hierarchy",
+          "datasources": [
+            "ds-product-tree"
+          ],
+          "scope": "product_tree",
+          "spec": {
+            "columns": [
+              {
+                "field": "LEVEL_LABEL",
+                "label": "Product"
+              },
+              {
+                "field": "REVENUE_EUR",
+                "label": "Net revenue (EUR)",
+                "format": {
+                  "number": {
+                    "precision": 0,
+                    "thousands_sep": true
+                  }
+                }
+              },
+              {
+                "field": "MARGIN_PCT",
+                "label": "Gross margin %",
+                "format": {
+                  "number": {
+                    "precision": 1,
+                    "thousands_sep": true
+                  }
+                }
+              },
+              {
+                "field": "DISCOUNT_PCT",
+                "label": "Avg discount %",
+                "format": {
+                  "number": {
+                    "precision": 1,
+                    "thousands_sep": true
+                  }
+                }
+              },
+              {
+                "field": "RETURN_PCT",
+                "label": "Return rate %",
+                "format": {
+                  "number": {
+                    "precision": 1,
+                    "thousands_sep": true
+                  }
+                }
+              },
+              {
+                "field": "ORDERS",
+                "label": "Orders",
+                "format": {
+                  "number": {
+                    "precision": 0,
+                    "thousands_sep": true
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "tile_id": "top-products",
+          "type": "table",
+          "title": "Top 25 Products by Net Revenue",
+          "datasources": [
+            "ds-top-products"
+          ],
+          "spec": {
+            "columns": [
+              {
+                "field": "CATEGORY"
+              },
+              {
+                "field": "SUBCATEGORY"
+              },
+              {
+                "field": "BRAND"
+              },
+              {
+                "field": "PRODUCT_NAME"
+              },
+              {
+                "field": "REVENUE_EUR",
+                "format": {
+                  "number": {
+                    "precision": 0,
+                    "thousands_sep": true
+                  }
+                }
+              },
+              {
+                "field": "MARGIN_PCT",
+                "format": {
+                  "number": {
+                    "precision": 1,
+                    "thousands_sep": true
+                  }
+                }
+              },
+              {
+                "field": "ORDERS",
+                "format": {
+                  "number": {
+                    "precision": 0,
+                    "thousands_sep": true
+                  }
+                }
+              },
+              {
+                "field": "RETURN_PCT",
+                "format": {
+                  "number": {
+                    "precision": 1,
+                    "thousands_sep": true
+                  }
+                }
+              },
+              {
+                "field": "DISCOUNT_PCT",
+                "format": {
+                  "number": {
+                    "precision": 1,
+                    "thousands_sep": true
+                  }
+                }
+              }
+            ],
+            "sort": [
+              {
+                "field": "REVENUE_EUR",
+                "direction": "desc"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tab_id": "customers-channels",
+      "title": "Customers & Channels",
+      "tiles": [
+        {
+          "tile_id": "revenue-by-channel",
+          "type": "chart",
+          "title": "Net Revenue by Channel (EUR)",
+          "datasources": [
+            "ds-channel"
+          ],
+          "spec": {
+            "mark": "arc",
+            "encoding": {
+              "theta": {
+                "field": "REVENUE_EUR",
+                "type": "quantitative"
+              },
+              "color": {
+                "field": "CHANNEL",
+                "type": "nominal"
+              },
+              "tooltip": [
+                {
+                  "field": "CHANNEL",
+                  "type": "nominal"
+                },
+                {
+                  "field": "REVENUE_EUR",
+                  "type": "quantitative"
+                },
+                {
+                  "field": "ORDERS",
+                  "type": "quantitative"
+                },
+                {
+                  "field": "AOV_EUR",
+                  "type": "quantitative"
+                }
+              ]
+            },
+            "usermeta": {
+              "snowflake": {
+                "chartConfig": {
+                  "innerRadius": 0
+                }
+              }
+            }
+          }
+        },
+        {
+          "tile_id": "revenue-by-segment",
+          "type": "chart",
+          "title": "Net Revenue by Segment (EUR)",
+          "datasources": [
+            "ds-segment"
+          ],
+          "spec": {
+            "mark": "bar",
+            "encoding": {
+              "y": {
+                "field": "SEGMENT",
+                "type": "nominal",
+                "sort": "-x"
+              },
+              "x": {
+                "field": "REVENUE_EUR",
+                "type": "quantitative"
+              },
+              "tooltip": [
+                {
+                  "field": "SEGMENT",
+                  "type": "nominal"
+                },
+                {
+                  "field": "REVENUE_EUR",
+                  "type": "quantitative"
+                },
+                {
+                  "field": "MARGIN_PCT",
+                  "type": "quantitative"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "tile_id": "segment-loyalty",
+          "type": "table",
+          "title": "Segment × Loyalty Tier",
+          "datasources": [
+            "ds-loyalty"
+          ],
+          "spec": {
+            "columns": [
+              {
+                "field": "SEGMENT"
+              },
+              {
+                "field": "LOYALTY_TIER"
+              },
+              {
+                "field": "REVENUE_EUR",
+                "format": {
+                  "number": {
+                    "precision": 0,
+                    "thousands_sep": true
+                  }
+                }
+              },
+              {
+                "field": "ORDERS",
+                "format": {
+                  "number": {
+                    "precision": 0,
+                    "thousands_sep": true
+                  }
+                }
+              },
+              {
+                "field": "AOV_EUR",
+                "format": {
+                  "number": {
+                    "precision": 0,
+                    "thousands_sep": true
+                  }
+                }
+              },
+              {
+                "field": "MARGIN_PCT",
+                "format": {
+                  "number": {
+                    "precision": 1,
+                    "thousands_sep": true
+                  }
+                }
+              },
+              {
+                "field": "RETURN_PCT",
+                "format": {
+                  "number": {
+                    "precision": 1,
+                    "thousands_sep": true
+                  }
+                }
+              }
+            ],
+            "sort": [
+              {
+                "field": "REVENUE_EUR",
+                "direction": "desc"
+              }
+            ]
+          }
+        },
+        {
+          "tile_id": "channel-month",
+          "type": "chart",
+          "title": "Net revenue by channel per month",
+          "datasources": [
+            "ds-channel-month"
+          ],
+          "spec": {
+            "mark": "bar",
+            "encoding": {
+              "x": {
+                "field": "MONTH_START",
+                "type": "temporal",
+                "timeUnit": "yearmonth",
+                "title": "Month"
+              },
+              "y": {
+                "field": "REVENUE_EUR",
+                "type": "quantitative",
+                "stack": "zero",
+                "title": "Net revenue (EUR)"
+              },
+              "color": {
+                "field": "CHANNEL",
+                "type": "nominal",
+                "title": "Channel"
+              },
+              "tooltip": [
+                {
+                  "field": "MONTH_START",
+                  "type": "temporal",
+                  "timeUnit": "yearmonth",
+                  "title": "Month"
+                },
+                {
+                  "field": "CHANNEL",
+                  "type": "nominal"
+                },
+                {
+                  "field": "REVENUE_EUR",
+                  "type": "quantitative",
+                  "format": ",.0f",
+                  "title": "Net revenue (EUR)"
+                }
+              ]
+            }
+          },
+          "interactions": [
+            {
+              "trigger": "select",
+              "fields": [
+                "CHANNEL"
+              ],
+              "operator": "set_filter",
+              "targets": [
+                {
+                  "scope": "chan_from_bar",
+                  "fields": [
+                    "CHANNEL"
+                  ],
+                  "filter": "channel"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tile_id": "return-heatmap",
+          "type": "chart",
+          "title": "Return rate % by category and channel",
+          "description": "Return rate % = returned amount / net revenue × 100 (SV_SALES return_rate_pct).",
+          "datasources": [
+            "ds-return-cat-chan"
+          ],
+          "spec": {
+            "mark": "rect",
+            "encoding": {
+              "x": {
+                "field": "CHANNEL",
+                "type": "nominal",
+                "title": "Channel"
+              },
+              "y": {
+                "field": "CATEGORY",
+                "type": "nominal",
+                "title": "Category"
+              },
+              "color": {
+                "field": "RETURN_PCT",
+                "type": "quantitative",
+                "title": "Return rate %",
+                "scale": {
+                  "scheme": "oranges"
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "CATEGORY",
+                  "type": "nominal"
+                },
+                {
+                  "field": "CHANNEL",
+                  "type": "nominal"
+                },
+                {
+                  "field": "RETURN_PCT",
+                  "type": "quantitative",
+                  "format": ".1f",
+                  "title": "Return rate %"
+                },
+                {
+                  "field": "REVENUE_EUR",
+                  "type": "quantitative",
+                  "format": ",.0f",
+                  "title": "Net revenue (EUR)"
+                }
+              ]
+            }
+          },
+          "scope": "chan_from_bar"
+        },
+        {
+          "tile_id": "aov-segment-loyalty",
+          "type": "chart",
+          "title": "Average order value by segment and loyalty tier",
+          "description": "AOV = net revenue / distinct orders (SV_SALES avg_order_value).",
+          "datasources": [
+            "ds-aov-seg-tier"
+          ],
+          "spec": {
+            "mark": "bar",
+            "encoding": {
+              "x": {
+                "field": "SEGMENT",
+                "type": "nominal",
+                "title": "Segment"
+              },
+              "xOffset": {
+                "field": "LOYALTY_TIER",
+                "type": "nominal"
+              },
+              "y": {
+                "field": "AOV_EUR",
+                "type": "quantitative",
+                "title": "Avg order value (EUR)"
+              },
+              "color": {
+                "field": "LOYALTY_TIER",
+                "type": "nominal",
+                "title": "Loyalty tier"
+              },
+              "tooltip": [
+                {
+                  "field": "SEGMENT",
+                  "type": "nominal"
+                },
+                {
+                  "field": "LOYALTY_TIER",
+                  "type": "nominal"
+                },
+                {
+                  "field": "AOV_EUR",
+                  "type": "quantitative",
+                  "format": ",.0f",
+                  "title": "AOV (EUR)"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "tile_id": "revenue-age-band",
+          "type": "chart",
+          "title": "Net revenue by age band",
+          "datasources": [
+            "ds-age-band"
+          ],
+          "spec": {
+            "mark": "bar",
+            "encoding": {
+              "x": {
+                "field": "AGE_BAND",
+                "type": "ordinal",
+                "title": "Age band"
+              },
+              "y": {
+                "field": "REVENUE_EUR",
+                "type": "quantitative",
+                "title": "Net revenue (EUR)"
+              },
+              "tooltip": [
+                {
+                  "field": "AGE_BAND",
+                  "type": "nominal"
+                },
+                {
+                  "field": "REVENUE_EUR",
+                  "type": "quantitative",
+                  "format": ",.0f",
+                  "title": "Net revenue (EUR)"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "filters": {
+    "order_date": {
+      "label": "Order Date",
+      "mode": "range",
+      "valueType": "DATE",
+      "default_values": [
+        "2025-11-01",
+        "2026-10-31"
+      ]
+    },
+    "location": {
+      "label": "Location",
+      "options": {
+        "source": "query",
+        "datasources": [
+          "ds-geo-members"
+        ]
+      },
+      "default_values": []
+    },
+    "category": {
+      "label": "Category",
+      "mode": "multi_select",
+      "valueType": "STRING",
+      "options": {
+        "source": "static",
+        "values": [
+          "Beauty & Health",
+          "Electronics",
+          "Fashion",
+          "Home & Kitchen",
+          "Sports & Outdoor"
+        ]
+      },
+      "default_values": []
+    },
+    "channel": {
+      "label": "Channel",
+      "mode": "multi_select",
+      "valueType": "STRING",
+      "options": {
+        "source": "static",
+        "values": [
+          "Marketplace",
+          "Online",
+          "Store"
+        ]
+      },
+      "default_values": []
+    },
+    "segment": {
+      "label": "Segment",
+      "mode": "multi_select",
+      "valueType": "STRING",
+      "options": {
+        "source": "static",
+        "values": [
+          "Consumer",
+          "Corporate",
+          "Small Business"
+        ]
+      },
+      "default_values": []
+    },
+    "month_start": {
+      "label": "Months (from chart)",
+      "mode": "range",
+      "valueType": "DATE",
+      "default_values": []
+    },
+    "weekday_month": {
+      "label": "Weekday and month (from heatmap)",
+      "mode": "multi_select",
+      "fields": [
+        {
+          "name": "DAY_NAME",
+          "valueType": "STRING"
+        },
+        {
+          "name": "YEAR_MONTH",
+          "valueType": "STRING"
+        }
+      ]
+    }
+  },
+  "layout": {
+    "tab-0": {
+      "meta": {
+        "default": true
+      },
+      "positions": {
+        "overview-intro": {
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 1
+        },
+        "kpi-net-revenue": {
+          "x": 0,
+          "y": 1,
+          "w": 2,
+          "h": 2
+        },
+        "kpi-gross-margin": {
+          "x": 2,
+          "y": 1,
+          "w": 2,
+          "h": 2
+        },
+        "kpi-orders": {
+          "x": 4,
+          "y": 1,
+          "w": 2,
+          "h": 2
+        },
+        "kpi-aov": {
+          "x": 6,
+          "y": 1,
+          "w": 2,
+          "h": 2
+        },
+        "kpi-return-rate": {
+          "x": 8,
+          "y": 1,
+          "w": 2,
+          "h": 2
+        },
+        "monthly-revenue": {
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "h": 4
+        },
+        "revenue-by-region": {
+          "x": 8,
+          "y": 3,
+          "w": 4,
+          "h": 4
+        },
+        "revenue-heatmap": {
+          "x": 0,
+          "y": 7,
+          "w": 12,
+          "h": 4
+        },
+        "revenue-by-period": {
+          "x": 0,
+          "y": 11,
+          "w": 12,
+          "h": 4
+        }
+      }
+    },
+    "geography": {
+      "meta": {},
+      "positions": {
+        "revenue-by-country": {
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 5
+        },
+        "city-points": {
+          "x": 5,
+          "y": 0,
+          "w": 7,
+          "h": 5
+        },
+        "city-table": {
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "h": 5
+        },
+        "geo-drill": {
+          "x": 0,
+          "y": 10,
+          "w": 6,
+          "h": 5
+        },
+        "channel-by-country": {
+          "x": 6,
+          "y": 10,
+          "w": 6,
+          "h": 5
+        },
+        "country-quarter-heatmap": {
+          "x": 0,
+          "y": 15,
+          "w": 12,
+          "h": 5
+        },
+        "top-cities": {
+          "x": 0,
+          "y": 20,
+          "w": 12,
+          "h": 5
+        }
+      }
+    },
+    "products": {
+      "meta": {},
+      "positions": {
+        "revenue-by-category": {
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 4
+        },
+        "margin-by-subcategory": {
+          "x": 6,
+          "y": 0,
+          "w": 6,
+          "h": 4
+        },
+        "top-products": {
+          "x": 0,
+          "y": 9,
+          "w": 12,
+          "h": 5
+        },
+        "product-drill": {
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "h": 5
+        },
+        "product-tree": {
+          "x": 6,
+          "y": 4,
+          "w": 6,
+          "h": 5
+        }
+      }
+    },
+    "customers-channels": {
+      "meta": {},
+      "positions": {
+        "revenue-by-channel": {
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 4
+        },
+        "revenue-by-segment": {
+          "x": 5,
+          "y": 0,
+          "w": 7,
+          "h": 4
+        },
+        "segment-loyalty": {
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "h": 5
+        },
+        "channel-month": {
+          "x": 0,
+          "y": 9,
+          "w": 8,
+          "h": 4
+        },
+        "return-heatmap": {
+          "x": 8,
+          "y": 9,
+          "w": 4,
+          "h": 4
+        },
+        "aov-segment-loyalty": {
+          "x": 0,
+          "y": 13,
+          "w": 6,
+          "h": 4
+        },
+        "revenue-age-band": {
+          "x": 6,
+          "y": 13,
+          "w": 6,
+          "h": 4
+        }
+      }
+    }
+  },
+  "datasources": {
+    "ds-kpis": {
+      "type": "sql",
+      "columns": [
+        {
+          "name": "REVENUE_EUR",
+          "type": "NUMBER"
+        },
+        {
+          "name": "MARGIN_PCT",
+          "type": "NUMBER"
+        },
+        {
+          "name": "ORDERS",
+          "type": "NUMBER"
+        },
+        {
+          "name": "AOV_EUR",
+          "type": "NUMBER"
+        },
+        {
+          "name": "RETURN_PCT",
+          "type": "NUMBER"
+        },
+        {
+          "name": "DISCOUNT_PCT",
+          "type": "NUMBER"
+        }
+      ],
+      "sql": "SELECT\n    SUM(NET_AMOUNT) AS REVENUE_EUR,\n    DIV0(SUM(MARGIN_AMOUNT), SUM(NET_AMOUNT)) * 100 AS MARGIN_PCT,\n    COUNT(DISTINCT ORDER_ID) AS ORDERS,\n    DIV0(SUM(NET_AMOUNT), COUNT(DISTINCT ORDER_ID)) AS AOV_EUR,\n    DIV0(SUM(RETURNED_AMOUNT), SUM(NET_AMOUNT)) * 100 AS RETURN_PCT,\n    DIV0(SUM(DISCOUNT_AMOUNT), SUM(GROSS_AMOUNT)) * 100 AS DISCOUNT_PCT\nFROM DASH_DEMO_DB.SALES.V_SALES\nWHERE\n    {{ filter('order_date') }}\n    AND {{ filter('location') }}\n    AND {{ filter('category') }}\n    AND {{ filter('channel') }}\n    AND {{ filter('segment') }}\n    AND {{ filter('month_start') }}\n    AND {{ filter('weekday_month') }}",
+      "filter_bindings": [
+        {
+          "filter_id": "order_date"
+        },
+        {
+          "filter_id": "location"
+        },
+        {
+          "filter_id": "category"
+        },
+        {
+          "filter_id": "channel"
+        },
+        {
+          "filter_id": "segment"
+        },
+        {
+          "filter_id": "month_start"
+        },
+        {
+          "filter_id": "weekday_month"
+        }
+      ]
+    },
+    "ds-monthly": {
+      "type": "sql",
+      "columns": [
+        {
+          "name": "MONTH_START",
+          "type": "DATE"
+        },
+        {
+          "name": "SERIES",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "REVENUE_EUR",
+          "type": "NUMBER"
+        }
+      ],
+      "sql": "SELECT\n    MONTH_START,\n    'This year' AS SERIES,\n    SUM(NET_AMOUNT) AS REVENUE_EUR\nFROM DASH_DEMO_DB.SALES.V_SALES\nWHERE\n    {{ filter('order_date') }}\n    AND {{ filter('location') }}\n    AND {{ filter('category') }}\n    AND {{ filter('channel') }}\n    AND {{ filter('segment') }}\nGROUP BY\n    MONTH_START\nUNION ALL\nSELECT\n    DATEADD(year, 1, MONTH_START) AS MONTH_START,\n    'Previous year' AS SERIES,\n    SUM(NET_AMOUNT) AS REVENUE_EUR\nFROM DASH_DEMO_DB.SALES.V_SALES\nWHERE\n    {{ filter('order_date', 'DATEADD(year, 1, ORDER_DATE)') }}\n    AND {{ filter('location') }}\n    AND {{ filter('category') }}\n    AND {{ filter('channel') }}\n    AND {{ filter('segment') }}\nGROUP BY\n    DATEADD(year, 1, MONTH_START)\nORDER BY\n    MONTH_START,\n    SERIES",
+      "filter_bindings": [
+        {
+          "filter_id": "order_date"
+        },
+        {
+          "filter_id": "location"
+        },
+        {
+          "filter_id": "category"
+        },
+        {
+          "filter_id": "channel"
+        },
+        {
+          "filter_id": "segment"
+        }
+      ]
+    },
+    "ds-region": {
+      "type": "sql",
+      "columns": [
+        {
+          "name": "SALES_REGION",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "REVENUE_EUR",
+          "type": "NUMBER"
+        },
+        {
+          "name": "MARGIN_PCT",
+          "type": "NUMBER"
+        }
+      ],
+      "sql": "SELECT\n    SALES_REGION,\n    SUM(NET_AMOUNT) AS REVENUE_EUR,\n    DIV0(SUM(MARGIN_AMOUNT), SUM(NET_AMOUNT)) * 100 AS MARGIN_PCT\nFROM DASH_DEMO_DB.SALES.V_SALES\nWHERE\n    {{ filter('order_date') }}\n    AND {{ filter('location_country', 'COUNTRY_NAME') }}\n    AND {{ filter('location_city', 'CITY') }}\n    AND {{ filter('category') }}\n    AND {{ filter('channel') }}\n    AND {{ filter('segment') }}\n    AND {{ filter('month_start') }}\n    AND {{ filter('weekday_month') }}\nGROUP BY\n    SALES_REGION\nORDER BY\n    REVENUE_EUR DESC",
+      "filter_bindings": [
+        {
+          "filter_id": "order_date"
+        },
+        {
+          "filter_id": "location_country"
+        },
+        {
+          "filter_id": "location_city"
+        },
+        {
+          "filter_id": "category"
+        },
+        {
+          "filter_id": "channel"
+        },
+        {
+          "filter_id": "segment"
+        },
+        {
+          "filter_id": "month_start"
+        },
+        {
+          "filter_id": "weekday_month"
+        }
+      ]
+    },
+    "ds-country": {
+      "type": "sql",
+      "columns": [
+        {
+          "name": "COUNTRY_NAME",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "REVENUE_EUR",
+          "type": "NUMBER"
+        },
+        {
+          "name": "MARGIN_PCT",
+          "type": "NUMBER"
+        }
+      ],
+      "sql": "SELECT\n    COUNTRY_NAME,\n    SUM(NET_AMOUNT) AS REVENUE_EUR,\n    DIV0(SUM(MARGIN_AMOUNT), SUM(NET_AMOUNT)) * 100 AS MARGIN_PCT\nFROM DASH_DEMO_DB.SALES.V_SALES\nWHERE\n    {{ filter('order_date') }}\n    AND {{ filter('location') }}\n    AND {{ filter('category') }}\n    AND {{ filter('channel') }}\n    AND {{ filter('segment') }}\nGROUP BY\n    COUNTRY_NAME\nORDER BY\n    REVENUE_EUR DESC",
+      "filter_bindings": [
+        {
+          "filter_id": "order_date"
+        },
+        {
+          "filter_id": "location"
+        },
+        {
+          "filter_id": "category"
+        },
+        {
+          "filter_id": "channel"
+        },
+        {
+          "filter_id": "segment"
+        }
+      ]
+    },
+    "ds-city": {
+      "type": "sql",
+      "columns": [
+        {
+          "name": "SALES_REGION",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "COUNTRY_NAME",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "CITY",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "CITY_LATITUDE",
+          "type": "FLOAT"
+        },
+        {
+          "name": "CITY_LONGITUDE",
+          "type": "FLOAT"
+        },
+        {
+          "name": "REVENUE_EUR",
+          "type": "NUMBER"
+        },
+        {
+          "name": "MARGIN_PCT",
+          "type": "NUMBER"
+        },
+        {
+          "name": "ORDERS",
+          "type": "NUMBER"
+        },
+        {
+          "name": "AOV_EUR",
+          "type": "NUMBER"
+        },
+        {
+          "name": "RETURN_PCT",
+          "type": "NUMBER"
+        },
+        {
+          "name": "DISCOUNT_PCT",
+          "type": "NUMBER"
+        }
+      ],
+      "sql": "SELECT\n    SALES_REGION,\n    COUNTRY_NAME,\n    CITY,\n    CITY_LATITUDE,\n    CITY_LONGITUDE,\n    SUM(NET_AMOUNT) AS REVENUE_EUR,\n    DIV0(SUM(MARGIN_AMOUNT), SUM(NET_AMOUNT)) * 100 AS MARGIN_PCT,\n    COUNT(DISTINCT ORDER_ID) AS ORDERS,\n    DIV0(SUM(NET_AMOUNT), COUNT(DISTINCT ORDER_ID)) AS AOV_EUR,\n    DIV0(SUM(RETURNED_AMOUNT), SUM(NET_AMOUNT)) * 100 AS RETURN_PCT,\n    DIV0(SUM(DISCOUNT_AMOUNT), SUM(GROSS_AMOUNT)) * 100 AS DISCOUNT_PCT\nFROM DASH_DEMO_DB.SALES.V_SALES\nWHERE\n    {{ filter('order_date') }}\n    AND {{ filter('location') }}\n    AND {{ filter('category') }}\n    AND {{ filter('channel') }}\n    AND {{ filter('segment') }}\nGROUP BY\n    SALES_REGION,\n    COUNTRY_NAME,\n    CITY,\n    CITY_LATITUDE,\n    CITY_LONGITUDE\nORDER BY\n    REVENUE_EUR DESC",
+      "filter_bindings": [
+        {
+          "filter_id": "order_date"
+        },
+        {
+          "filter_id": "location"
+        },
+        {
+          "filter_id": "category"
+        },
+        {
+          "filter_id": "channel"
+        },
+        {
+          "filter_id": "segment"
+        }
+      ]
+    },
+    "ds-category": {
+      "type": "sql",
+      "columns": [
+        {
+          "name": "CATEGORY",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "REVENUE_EUR",
+          "type": "NUMBER"
+        },
+        {
+          "name": "MARGIN_PCT",
+          "type": "NUMBER"
+        }
+      ],
+      "sql": "SELECT\n    CATEGORY,\n    SUM(NET_AMOUNT) AS REVENUE_EUR,\n    DIV0(SUM(MARGIN_AMOUNT), SUM(NET_AMOUNT)) * 100 AS MARGIN_PCT\nFROM DASH_DEMO_DB.SALES.V_SALES\nWHERE\n    {{ filter('order_date') }}\n    AND {{ filter('location') }}\n    AND {{ filter('category') }}\n    AND {{ filter('channel') }}\n    AND {{ filter('segment') }}\nGROUP BY\n    CATEGORY\nORDER BY\n    REVENUE_EUR DESC",
+      "filter_bindings": [
+        {
+          "filter_id": "order_date"
+        },
+        {
+          "filter_id": "location"
+        },
+        {
+          "filter_id": "category"
+        },
+        {
+          "filter_id": "channel"
+        },
+        {
+          "filter_id": "segment"
+        }
+      ]
+    },
+    "ds-subcategory": {
+      "type": "sql",
+      "columns": [
+        {
+          "name": "CATEGORY",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "SUBCATEGORY",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "REVENUE_EUR",
+          "type": "NUMBER"
+        },
+        {
+          "name": "MARGIN_PCT",
+          "type": "NUMBER"
+        }
+      ],
+      "sql": "SELECT\n    CATEGORY,\n    SUBCATEGORY,\n    SUM(NET_AMOUNT) AS REVENUE_EUR,\n    DIV0(SUM(MARGIN_AMOUNT), SUM(NET_AMOUNT)) * 100 AS MARGIN_PCT\nFROM DASH_DEMO_DB.SALES.V_SALES\nWHERE\n    {{ filter('order_date') }}\n    AND {{ filter('location') }}\n    AND {{ filter('category') }}\n    AND {{ filter('channel') }}\n    AND {{ filter('segment') }}\nGROUP BY\n    CATEGORY,\n    SUBCATEGORY\nORDER BY\n    MARGIN_PCT DESC",
+      "filter_bindings": [
+        {
+          "filter_id": "order_date"
+        },
+        {
+          "filter_id": "location"
+        },
+        {
+          "filter_id": "category"
+        },
+        {
+          "filter_id": "channel"
+        },
+        {
+          "filter_id": "segment"
+        }
+      ]
+    },
+    "ds-top-products": {
+      "type": "sql",
+      "columns": [
+        {
+          "name": "CATEGORY",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "SUBCATEGORY",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "BRAND",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "PRODUCT_NAME",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "REVENUE_EUR",
+          "type": "NUMBER"
+        },
+        {
+          "name": "MARGIN_PCT",
+          "type": "NUMBER"
+        },
+        {
+          "name": "ORDERS",
+          "type": "NUMBER"
+        },
+        {
+          "name": "RETURN_PCT",
+          "type": "NUMBER"
+        },
+        {
+          "name": "DISCOUNT_PCT",
+          "type": "NUMBER"
+        }
+      ],
+      "sql": "SELECT\n    CATEGORY,\n    SUBCATEGORY,\n    BRAND,\n    PRODUCT_NAME,\n    SUM(NET_AMOUNT) AS REVENUE_EUR,\n    DIV0(SUM(MARGIN_AMOUNT), SUM(NET_AMOUNT)) * 100 AS MARGIN_PCT,\n    COUNT(DISTINCT ORDER_ID) AS ORDERS,\n    DIV0(SUM(RETURNED_AMOUNT), SUM(NET_AMOUNT)) * 100 AS RETURN_PCT,\n    DIV0(SUM(DISCOUNT_AMOUNT), SUM(GROSS_AMOUNT)) * 100 AS DISCOUNT_PCT\nFROM DASH_DEMO_DB.SALES.V_SALES\nWHERE\n    {{ filter('order_date') }}\n    AND {{ filter('location') }}\n    AND {{ filter('category') }}\n    AND {{ filter('channel') }}\n    AND {{ filter('segment') }}\nGROUP BY\n    CATEGORY,\n    SUBCATEGORY,\n    BRAND,\n    PRODUCT_NAME\nORDER BY\n    REVENUE_EUR DESC\nLIMIT 25",
+      "filter_bindings": [
+        {
+          "filter_id": "order_date"
+        },
+        {
+          "filter_id": "location"
+        },
+        {
+          "filter_id": "category"
+        },
+        {
+          "filter_id": "channel"
+        },
+        {
+          "filter_id": "segment"
+        }
+      ]
+    },
+    "ds-channel": {
+      "type": "sql",
+      "columns": [
+        {
+          "name": "CHANNEL",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "REVENUE_EUR",
+          "type": "NUMBER"
+        },
+        {
+          "name": "ORDERS",
+          "type": "NUMBER"
+        },
+        {
+          "name": "AOV_EUR",
+          "type": "NUMBER"
+        }
+      ],
+      "sql": "SELECT\n    CHANNEL,\n    SUM(NET_AMOUNT) AS REVENUE_EUR,\n    COUNT(DISTINCT ORDER_ID) AS ORDERS,\n    DIV0(SUM(NET_AMOUNT), COUNT(DISTINCT ORDER_ID)) AS AOV_EUR\nFROM DASH_DEMO_DB.SALES.V_SALES\nWHERE\n    {{ filter('order_date') }}\n    AND {{ filter('location') }}\n    AND {{ filter('category') }}\n    AND {{ filter('channel') }}\n    AND {{ filter('segment') }}\nGROUP BY\n    CHANNEL\nORDER BY\n    REVENUE_EUR DESC",
+      "filter_bindings": [
+        {
+          "filter_id": "order_date"
+        },
+        {
+          "filter_id": "location"
+        },
+        {
+          "filter_id": "category"
+        },
+        {
+          "filter_id": "channel"
+        },
+        {
+          "filter_id": "segment"
+        }
+      ]
+    },
+    "ds-segment": {
+      "type": "sql",
+      "columns": [
+        {
+          "name": "SEGMENT",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "REVENUE_EUR",
+          "type": "NUMBER"
+        },
+        {
+          "name": "MARGIN_PCT",
+          "type": "NUMBER"
+        }
+      ],
+      "sql": "SELECT\n    SEGMENT,\n    SUM(NET_AMOUNT) AS REVENUE_EUR,\n    DIV0(SUM(MARGIN_AMOUNT), SUM(NET_AMOUNT)) * 100 AS MARGIN_PCT\nFROM DASH_DEMO_DB.SALES.V_SALES\nWHERE\n    {{ filter('order_date') }}\n    AND {{ filter('location') }}\n    AND {{ filter('category') }}\n    AND {{ filter('channel') }}\n    AND {{ filter('segment') }}\nGROUP BY\n    SEGMENT\nORDER BY\n    REVENUE_EUR DESC",
+      "filter_bindings": [
+        {
+          "filter_id": "order_date"
+        },
+        {
+          "filter_id": "location"
+        },
+        {
+          "filter_id": "category"
+        },
+        {
+          "filter_id": "channel"
+        },
+        {
+          "filter_id": "segment"
+        }
+      ]
+    },
+    "ds-loyalty": {
+      "type": "sql",
+      "columns": [
+        {
+          "name": "SEGMENT",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "LOYALTY_TIER",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "REVENUE_EUR",
+          "type": "NUMBER"
+        },
+        {
+          "name": "ORDERS",
+          "type": "NUMBER"
+        },
+        {
+          "name": "AOV_EUR",
+          "type": "NUMBER"
+        },
+        {
+          "name": "MARGIN_PCT",
+          "type": "NUMBER"
+        },
+        {
+          "name": "RETURN_PCT",
+          "type": "NUMBER"
+        }
+      ],
+      "sql": "SELECT\n    SEGMENT,\n    LOYALTY_TIER,\n    SUM(NET_AMOUNT) AS REVENUE_EUR,\n    COUNT(DISTINCT ORDER_ID) AS ORDERS,\n    DIV0(SUM(NET_AMOUNT), COUNT(DISTINCT ORDER_ID)) AS AOV_EUR,\n    DIV0(SUM(MARGIN_AMOUNT), SUM(NET_AMOUNT)) * 100 AS MARGIN_PCT,\n    DIV0(SUM(RETURNED_AMOUNT), SUM(NET_AMOUNT)) * 100 AS RETURN_PCT\nFROM DASH_DEMO_DB.SALES.V_SALES\nWHERE\n    {{ filter('order_date') }}\n    AND {{ filter('location') }}\n    AND {{ filter('category') }}\n    AND {{ filter('channel') }}\n    AND {{ filter('segment') }}\nGROUP BY\n    SEGMENT,\n    LOYALTY_TIER\nORDER BY\n    SEGMENT,\n    REVENUE_EUR DESC",
+      "filter_bindings": [
+        {
+          "filter_id": "order_date"
+        },
+        {
+          "filter_id": "location"
+        },
+        {
+          "filter_id": "category"
+        },
+        {
+          "filter_id": "channel"
+        },
+        {
+          "filter_id": "segment"
+        }
+      ]
+    },
+    "ds-geo-members": {
+      "type": "sql",
+      "sql": "SELECT\n    {{ hierarchy_key('location_levels') }}\nFROM DASH_DEMO_DB.SALES.V_SALES\nWHERE\n    {{ hierarchy_rows('location_levels') }}\n    AND {{ filter('order_date') }}\nGROUP BY\n    {{ hierarchy_key('location_levels') }}",
+      "hierarchy_bindings": [
+        {
+          "hierarchy_id": "location_levels"
+        }
+      ],
+      "filter_bindings": [
+        {
+          "filter_id": "order_date"
+        }
+      ]
+    },
+    "ds-heatmap": {
+      "type": "sql",
+      "columns": [
+        {
+          "name": "YEAR_MONTH",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "DAY_NAME",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "DAY_OF_WEEK_ISO",
+          "type": "NUMBER"
+        },
+        {
+          "name": "REVENUE_EUR",
+          "type": "NUMBER"
+        }
+      ],
+      "sql": "SELECT\n    YEAR_MONTH,\n    DAY_NAME,\n    DAY_OF_WEEK_ISO,\n    SUM(NET_AMOUNT) AS REVENUE_EUR\nFROM DASH_DEMO_DB.SALES.V_SALES\nWHERE\n    {{ filter('order_date') }}\n    AND {{ filter('location') }}\n    AND {{ filter('category') }}\n    AND {{ filter('channel') }}\n    AND {{ filter('segment') }}\n    AND {{ filter('month_start') }}\nGROUP BY\n    YEAR_MONTH,\n    DAY_NAME,\n    DAY_OF_WEEK_ISO\nORDER BY\n    YEAR_MONTH,\n    DAY_OF_WEEK_ISO",
+      "filter_bindings": [
+        {
+          "filter_id": "order_date"
+        },
+        {
+          "filter_id": "location"
+        },
+        {
+          "filter_id": "category"
+        },
+        {
+          "filter_id": "channel"
+        },
+        {
+          "filter_id": "segment"
+        },
+        {
+          "filter_id": "month_start"
+        }
+      ]
+    },
+    "ds-period": {
+      "type": "sql",
+      "columns": [
+        {
+          "name": "REVENUE_EUR",
+          "type": "NUMBER"
+        },
+        {
+          "name": "ORDERS",
+          "type": "NUMBER"
+        }
+      ],
+      "sql": "SELECT\n    {{ hierarchy_key('time') }},\n    SUM(NET_AMOUNT) AS REVENUE_EUR,\n    COUNT(DISTINCT ORDER_ID) AS ORDERS\nFROM DASH_DEMO_DB.SALES.V_SALES\nWHERE\n    {{ filter('order_date') }}\n    AND {{ filter('location') }}\n    AND {{ filter('category') }}\n    AND {{ filter('channel') }}\n    AND {{ filter('segment') }}\n    AND {{ filter('month_start') }}\n    AND {{ filter('weekday_month') }}\n    AND {{ hierarchy_rows('time') }}\nGROUP BY\n    {{ hierarchy_key('time') }}\nORDER BY\n    LEVEL_KEY",
+      "filter_bindings": [
+        {
+          "filter_id": "order_date"
+        },
+        {
+          "filter_id": "location"
+        },
+        {
+          "filter_id": "category"
+        },
+        {
+          "filter_id": "channel"
+        },
+        {
+          "filter_id": "segment"
+        },
+        {
+          "filter_id": "month_start"
+        },
+        {
+          "filter_id": "weekday_month"
+        }
+      ],
+      "hierarchy_bindings": [
+        {
+          "hierarchy_id": "time"
+        }
+      ]
+    },
+    "ds-product-drill": {
+      "type": "sql",
+      "columns": [
+        {
+          "name": "REVENUE_EUR",
+          "type": "NUMBER"
+        },
+        {
+          "name": "MARGIN_PCT",
+          "type": "NUMBER"
+        }
+      ],
+      "sql": "SELECT\n    {{ hierarchy_key('product') }},\n    SUM(NET_AMOUNT) AS REVENUE_EUR,\n    DIV0(SUM(MARGIN_AMOUNT), SUM(NET_AMOUNT)) * 100 AS MARGIN_PCT\nFROM DASH_DEMO_DB.SALES.V_SALES\nWHERE\n    {{ filter('order_date') }}\n    AND {{ filter('location') }}\n    AND {{ filter('category') }}\n    AND {{ filter('channel') }}\n    AND {{ filter('segment') }}\n    AND {{ hierarchy_rows('product') }}\nGROUP BY\n    {{ hierarchy_key('product') }}\nORDER BY\n    REVENUE_EUR DESC",
+      "filter_bindings": [
+        {
+          "filter_id": "order_date"
+        },
+        {
+          "filter_id": "location"
+        },
+        {
+          "filter_id": "category"
+        },
+        {
+          "filter_id": "channel"
+        },
+        {
+          "filter_id": "segment"
+        }
+      ],
+      "hierarchy_bindings": [
+        {
+          "hierarchy_id": "product"
+        }
+      ]
+    },
+    "ds-product-tree": {
+      "type": "sql",
+      "columns": [
+        {
+          "name": "REVENUE_EUR",
+          "type": "NUMBER"
+        },
+        {
+          "name": "MARGIN_PCT",
+          "type": "NUMBER"
+        },
+        {
+          "name": "DISCOUNT_PCT",
+          "type": "NUMBER"
+        },
+        {
+          "name": "RETURN_PCT",
+          "type": "NUMBER"
+        },
+        {
+          "name": "ORDERS",
+          "type": "NUMBER"
+        }
+      ],
+      "sql": "SELECT\n    {{ hierarchy_key('product') }},\n    SUM(NET_AMOUNT) AS REVENUE_EUR,\n    DIV0(SUM(MARGIN_AMOUNT), SUM(NET_AMOUNT)) * 100 AS MARGIN_PCT,\n    DIV0(SUM(DISCOUNT_AMOUNT), SUM(GROSS_AMOUNT)) * 100 AS DISCOUNT_PCT,\n    DIV0(SUM(RETURNED_AMOUNT), SUM(NET_AMOUNT)) * 100 AS RETURN_PCT,\n    COUNT(DISTINCT ORDER_ID) AS ORDERS\nFROM DASH_DEMO_DB.SALES.V_SALES\nWHERE\n    {{ filter('order_date') }}\n    AND {{ filter('location') }}\n    AND {{ filter('category') }}\n    AND {{ filter('channel') }}\n    AND {{ filter('segment') }}\n    AND {{ hierarchy_rows('product') }}\nGROUP BY\n    {{ hierarchy_key('product') }}\nORDER BY\n    REVENUE_EUR DESC",
+      "filter_bindings": [
+        {
+          "filter_id": "order_date"
+        },
+        {
+          "filter_id": "location"
+        },
+        {
+          "filter_id": "category"
+        },
+        {
+          "filter_id": "channel"
+        },
+        {
+          "filter_id": "segment"
+        }
+      ],
+      "hierarchy_bindings": [
+        {
+          "hierarchy_id": "product"
+        }
+      ]
+    },
+    "ds-geo-drill": {
+      "type": "sql",
+      "columns": [
+        {
+          "name": "REVENUE_EUR",
+          "type": "NUMBER"
+        },
+        {
+          "name": "MARGIN_PCT",
+          "type": "NUMBER"
+        }
+      ],
+      "sql": "SELECT\n    {{ hierarchy_key('geo') }},\n    SUM(NET_AMOUNT) AS REVENUE_EUR,\n    DIV0(SUM(MARGIN_AMOUNT), SUM(NET_AMOUNT)) * 100 AS MARGIN_PCT\nFROM DASH_DEMO_DB.SALES.V_SALES\nWHERE\n    {{ filter('order_date') }}\n    AND {{ filter('location') }}\n    AND {{ filter('category') }}\n    AND {{ filter('channel') }}\n    AND {{ filter('segment') }}\n    AND {{ hierarchy_rows('geo') }}\nGROUP BY\n    {{ hierarchy_key('geo') }}\nORDER BY\n    REVENUE_EUR DESC",
+      "filter_bindings": [
+        {
+          "filter_id": "order_date"
+        },
+        {
+          "filter_id": "location"
+        },
+        {
+          "filter_id": "category"
+        },
+        {
+          "filter_id": "channel"
+        },
+        {
+          "filter_id": "segment"
+        }
+      ],
+      "hierarchy_bindings": [
+        {
+          "hierarchy_id": "geo"
+        }
+      ]
+    },
+    "ds-country-quarter": {
+      "type": "sql",
+      "columns": [
+        {
+          "name": "COUNTRY_NAME",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "YEAR_QUARTER",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "REVENUE_EUR",
+          "type": "NUMBER"
+        }
+      ],
+      "sql": "SELECT\n    COUNTRY_NAME,\n    YEAR_QUARTER,\n    SUM(NET_AMOUNT) AS REVENUE_EUR\nFROM DASH_DEMO_DB.SALES.V_SALES\nWHERE\n    {{ filter('order_date') }}\n    AND {{ filter('location') }}\n    AND {{ filter('category') }}\n    AND {{ filter('channel') }}\n    AND {{ filter('segment') }}\nGROUP BY\n    COUNTRY_NAME,\n    YEAR_QUARTER\nORDER BY\n    COUNTRY_NAME,\n    YEAR_QUARTER",
+      "filter_bindings": [
+        {
+          "filter_id": "order_date"
+        },
+        {
+          "filter_id": "location"
+        },
+        {
+          "filter_id": "category"
+        },
+        {
+          "filter_id": "channel"
+        },
+        {
+          "filter_id": "segment"
+        }
+      ]
+    },
+    "ds-top-cities": {
+      "type": "sql",
+      "columns": [
+        {
+          "name": "SALES_REGION",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "COUNTRY_NAME",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "CITY",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "REVENUE_EUR",
+          "type": "NUMBER"
+        },
+        {
+          "name": "YOY_PCT",
+          "type": "NUMBER"
+        },
+        {
+          "name": "MARGIN_PCT",
+          "type": "NUMBER"
+        },
+        {
+          "name": "ORDERS",
+          "type": "NUMBER"
+        },
+        {
+          "name": "RETURN_PCT",
+          "type": "NUMBER"
+        }
+      ],
+      "sql": "WITH cur AS (\n    SELECT\n        SALES_REGION,\n        COUNTRY_NAME,\n        CITY,\n        SUM(NET_AMOUNT) AS REVENUE_EUR,\n        DIV0(SUM(MARGIN_AMOUNT), SUM(NET_AMOUNT)) * 100 AS MARGIN_PCT,\n        COUNT(DISTINCT ORDER_ID) AS ORDERS,\n        DIV0(SUM(RETURNED_AMOUNT), SUM(NET_AMOUNT)) * 100 AS RETURN_PCT\n    FROM DASH_DEMO_DB.SALES.V_SALES\n    WHERE\n        {{ filter('order_date') }}\n        AND {{ filter('location') }}\n        AND {{ filter('category') }}\n        AND {{ filter('channel') }}\n        AND {{ filter('segment') }}\n    GROUP BY\n        SALES_REGION,\n        COUNTRY_NAME,\n        CITY\n),\nly AS (\n    SELECT\n        CITY,\n        SUM(NET_AMOUNT) AS REVENUE_LY\n    FROM DASH_DEMO_DB.SALES.V_SALES\n    WHERE\n        {{ filter('order_date', 'DATEADD(year, 1, ORDER_DATE)') }}\n        AND {{ filter('location') }}\n        AND {{ filter('category') }}\n        AND {{ filter('channel') }}\n        AND {{ filter('segment') }}\n    GROUP BY\n        CITY\n)\nSELECT\n    cur.SALES_REGION,\n    cur.COUNTRY_NAME,\n    cur.CITY,\n    cur.REVENUE_EUR,\n    DIV0(cur.REVENUE_EUR - ly.REVENUE_LY, ly.REVENUE_LY) * 100 AS YOY_PCT,\n    cur.MARGIN_PCT,\n    cur.ORDERS,\n    cur.RETURN_PCT\nFROM cur\nLEFT JOIN ly\n    ON ly.CITY = cur.CITY\nORDER BY\n    cur.REVENUE_EUR DESC\nLIMIT 25",
+      "filter_bindings": [
+        {
+          "filter_id": "order_date"
+        },
+        {
+          "filter_id": "location"
+        },
+        {
+          "filter_id": "category"
+        },
+        {
+          "filter_id": "channel"
+        },
+        {
+          "filter_id": "segment"
+        }
+      ]
+    },
+    "ds-channel-country": {
+      "type": "sql",
+      "columns": [
+        {
+          "name": "COUNTRY_NAME",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "CHANNEL",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "REVENUE_EUR",
+          "type": "NUMBER"
+        }
+      ],
+      "sql": "SELECT\n    COUNTRY_NAME,\n    CHANNEL,\n    SUM(NET_AMOUNT) AS REVENUE_EUR\nFROM DASH_DEMO_DB.SALES.V_SALES\nWHERE\n    {{ filter('order_date') }}\n    AND {{ filter('location') }}\n    AND {{ filter('category') }}\n    AND {{ filter('channel') }}\n    AND {{ filter('segment') }}\nGROUP BY\n    COUNTRY_NAME,\n    CHANNEL\nORDER BY\n    COUNTRY_NAME,\n    CHANNEL",
+      "filter_bindings": [
+        {
+          "filter_id": "order_date"
+        },
+        {
+          "filter_id": "location"
+        },
+        {
+          "filter_id": "category"
+        },
+        {
+          "filter_id": "channel"
+        },
+        {
+          "filter_id": "segment"
+        }
+      ]
+    },
+    "ds-channel-month": {
+      "type": "sql",
+      "columns": [
+        {
+          "name": "MONTH_START",
+          "type": "DATE"
+        },
+        {
+          "name": "CHANNEL",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "REVENUE_EUR",
+          "type": "NUMBER"
+        }
+      ],
+      "sql": "SELECT\n    MONTH_START,\n    CHANNEL,\n    SUM(NET_AMOUNT) AS REVENUE_EUR\nFROM DASH_DEMO_DB.SALES.V_SALES\nWHERE\n    {{ filter('order_date') }}\n    AND {{ filter('location') }}\n    AND {{ filter('category') }}\n    AND {{ filter('channel') }}\n    AND {{ filter('segment') }}\nGROUP BY\n    MONTH_START,\n    CHANNEL\nORDER BY\n    MONTH_START,\n    CHANNEL",
+      "filter_bindings": [
+        {
+          "filter_id": "order_date"
+        },
+        {
+          "filter_id": "location"
+        },
+        {
+          "filter_id": "category"
+        },
+        {
+          "filter_id": "channel"
+        },
+        {
+          "filter_id": "segment"
+        }
+      ]
+    },
+    "ds-aov-seg-tier": {
+      "type": "sql",
+      "columns": [
+        {
+          "name": "SEGMENT",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "LOYALTY_TIER",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "AOV_EUR",
+          "type": "NUMBER"
+        }
+      ],
+      "sql": "SELECT\n    SEGMENT,\n    LOYALTY_TIER,\n    DIV0(SUM(NET_AMOUNT), COUNT(DISTINCT ORDER_ID)) AS AOV_EUR\nFROM DASH_DEMO_DB.SALES.V_SALES\nWHERE\n    {{ filter('order_date') }}\n    AND {{ filter('location') }}\n    AND {{ filter('category') }}\n    AND {{ filter('channel') }}\n    AND {{ filter('segment') }}\nGROUP BY\n    SEGMENT,\n    LOYALTY_TIER\nORDER BY\n    SEGMENT,\n    LOYALTY_TIER",
+      "filter_bindings": [
+        {
+          "filter_id": "order_date"
+        },
+        {
+          "filter_id": "location"
+        },
+        {
+          "filter_id": "category"
+        },
+        {
+          "filter_id": "channel"
+        },
+        {
+          "filter_id": "segment"
+        }
+      ]
+    },
+    "ds-return-cat-chan": {
+      "type": "sql",
+      "columns": [
+        {
+          "name": "CATEGORY",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "CHANNEL",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "RETURN_PCT",
+          "type": "NUMBER"
+        },
+        {
+          "name": "REVENUE_EUR",
+          "type": "NUMBER"
+        }
+      ],
+      "sql": "SELECT\n    CATEGORY,\n    CHANNEL,\n    DIV0(SUM(RETURNED_AMOUNT), SUM(NET_AMOUNT)) * 100 AS RETURN_PCT,\n    SUM(NET_AMOUNT) AS REVENUE_EUR\nFROM DASH_DEMO_DB.SALES.V_SALES\nWHERE\n    {{ filter('order_date') }}\n    AND {{ filter('location') }}\n    AND {{ filter('category') }}\n    AND {{ filter('channel') }}\n    AND {{ filter('segment') }}\nGROUP BY\n    CATEGORY,\n    CHANNEL\nORDER BY\n    CATEGORY,\n    CHANNEL",
+      "filter_bindings": [
+        {
+          "filter_id": "order_date"
+        },
+        {
+          "filter_id": "location"
+        },
+        {
+          "filter_id": "category"
+        },
+        {
+          "filter_id": "channel"
+        },
+        {
+          "filter_id": "segment"
+        }
+      ]
+    },
+    "ds-age-band": {
+      "type": "sql",
+      "columns": [
+        {
+          "name": "AGE_BAND",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "REVENUE_EUR",
+          "type": "NUMBER"
+        }
+      ],
+      "sql": "SELECT\n    AGE_BAND,\n    SUM(NET_AMOUNT) AS REVENUE_EUR\nFROM DASH_DEMO_DB.SALES.V_SALES\nWHERE\n    {{ filter('order_date') }}\n    AND {{ filter('location') }}\n    AND {{ filter('category') }}\n    AND {{ filter('channel') }}\n    AND {{ filter('segment') }}\nGROUP BY\n    AGE_BAND\nORDER BY\n    AGE_BAND",
+      "filter_bindings": [
+        {
+          "filter_id": "order_date"
+        },
+        {
+          "filter_id": "location"
+        },
+        {
+          "filter_id": "category"
+        },
+        {
+          "filter_id": "channel"
+        },
+        {
+          "filter_id": "segment"
+        }
+      ]
+    }
+  },
+  "siArtifactId": "c316f6e5-c925-4511-a760-0295de550953",
+  "siArtifactIdempotencyKey": "5b6887e8-e412-4a95-a8f9-2962e50afacd"
+}
