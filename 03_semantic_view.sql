@@ -1,4 +1,4 @@
-/* =====================================================================
+/'/* =====================================================================
    DaAnalytics | Snowflake Dashboards demo: semantic view SV_SALES
    ---------------------------------------------------------------------
    Run after 01_setup_demo_data.sql.
@@ -28,6 +28,14 @@ USE ROLE DASH_DEMO_ROLE;
 USE WAREHOUSE DASH_DEMO_WH;
 USE SCHEMA DASH_DEMO_DB.SALES;
 
+-- Last-year copy of FACT_SALES with the shifted date as a physical column.
+-- A semantic view cannot join on a computed FACT, so the shift lives here.
+CREATE OR REPLACE VIEW DASH_DEMO_DB.SALES.V_FACT_SALES_LY
+  COMMENT = 'FACT_SALES with ORDER_DATE_SHIFTED_LY = ORDER_DATE + 1 year, for same-period-last-year metrics in SV_SALES.'
+AS
+SELECT f.*, DATEADD(YEAR, 1, f.ORDER_DATE) AS ORDER_DATE_SHIFTED_LY
+FROM DASH_DEMO_DB.SALES.FACT_SALES f;
+
 CREATE OR REPLACE SEMANTIC VIEW DASH_DEMO_DB.SALES.SV_SALES
 
   TABLES (
@@ -35,7 +43,7 @@ CREATE OR REPLACE SEMANTIC VIEW DASH_DEMO_DB.SALES.SV_SALES
       PRIMARY KEY (SALES_LINE_ID)
       WITH SYNONYMS ('sales', 'order lines', 'transactions')
       COMMENT = 'Sales order lines, one row per product per order. Amounts in EUR.',
-    sales_ly AS DASH_DEMO_DB.SALES.FACT_SALES
+    sales_ly AS DASH_DEMO_DB.SALES.V_FACT_SALES_LY
       PRIMARY KEY (SALES_LINE_ID)
       COMMENT = 'Same table as sales, joined to the calendar on ORDER_DATE + 1 year: same period last year.',
     calendar AS DASH_DEMO_DB.SALES.DIM_DATE
@@ -62,17 +70,12 @@ CREATE OR REPLACE SEMANTIC VIEW DASH_DEMO_DB.SALES.SV_SALES
     sales_to_product      AS sales(PRODUCT_ID)      REFERENCES product,
     sales_to_customer     AS sales(CUSTOMER_ID)     REFERENCES customer,
     sales_to_store        AS sales(STORE_ID)        REFERENCES store,
-    -- last-year entity: joins on the shifted date (computed fact below)
-    sales_ly_to_calendar  AS sales_ly(order_date_shifted_ly) REFERENCES calendar(DATE_DAY),
+    -- last-year entity: joins on the shifted date (physical column in V_FACT_SALES_LY)
+    sales_ly_to_calendar  AS sales_ly(ORDER_DATE_SHIFTED_LY) REFERENCES calendar(DATE_DAY),
     sales_ly_to_geography AS sales_ly(GEO_ID)       REFERENCES geography,
     sales_ly_to_product   AS sales_ly(PRODUCT_ID)   REFERENCES product,
     sales_ly_to_customer  AS sales_ly(CUSTOMER_ID)  REFERENCES customer,
     sales_ly_to_store     AS sales_ly(STORE_ID)     REFERENCES store
-  )
-
-  FACTS (
-    sales_ly.order_date_shifted_ly AS DATEADD(YEAR, 1, ORDER_DATE)
-      COMMENT = 'Computed join key: ORDER_DATE + 1 year. Puts last year''s rows in this year''s calendar bucket.'
   )
 
   DIMENSIONS (
@@ -283,11 +286,13 @@ v AS (
   GROUP BY 1
 )
 SELECT v.SALES_REGION, v.NET_REVENUE AS V_SALES_REVENUE, sv.net_revenue AS SV_REVENUE,
-       v.NET_REVENUE - sv.net_revenue AS DIFF
+       ROUND(v.NET_REVENUE - sv.net_revenue, 2) AS DIFF
 FROM v JOIN sv ON sv.sales_region = v.SALES_REGION
 ORDER BY 1;
 
--- 7. YoY sanity check: net_revenue_ly for 2025 must equal net_revenue for 2024
+-- 7. YoY sanity check: net_revenue_ly for 2025 must equal net_revenue for 2024.
+--    2026 is partial (calendar ends 2026-10-31), so net_revenue_ly for 2026 = Jan-Oct 2025 only,
+--    not full-year 2025. Nov-Dec 2025 and all of 2026 shift past the calendar into the NULL-year row.
 SELECT * FROM SEMANTIC_VIEW(
   DASH_DEMO_DB.SALES.SV_SALES
   DIMENSIONS calendar.year
