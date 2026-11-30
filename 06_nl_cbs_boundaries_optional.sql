@@ -151,13 +151,15 @@ def run(session, stage_file, layer, target_table):
     return f"{len(records)} features from layer {layer} (SRS {srs}) into {target_table.upper()}"
 $$;
 
+LIST @DASH_DEMO_DB.SALES.GEO_STAGE;
+
 -- A1. List the layers, their columns and SRS (expect 28992 for CBS)
-CALL LOAD_GPKG_LAYER('@DASH_DEMO_DB.SALES.GEO_STAGE/wijkenbuurten_2025.gpkg', NULL, NULL);
+CALL LOAD_GPKG_LAYER('@DASH_DEMO_DB.SALES.GEO_STAGE/wijkenbuurten_2025_v1.gpkg', NULL, NULL);
 
 -- A2. Load the municipality layer (name from A1; "gemeenten" in recent Wijk- en buurtkaarten)
-CALL LOAD_GPKG_LAYER('@DASH_DEMO_DB.SALES.GEO_STAGE/wijkenbuurten_2025.gpkg', 'gemeenten', 'NL_RAW_GPKG_GEMEENTEN');
+CALL LOAD_GPKG_LAYER('@DASH_DEMO_DB.SALES.GEO_STAGE/wijkenbuurten_2025_v1.gpkg', 'gemeenten', 'NL_RAW_GPKG_GEMEENTEN');
 -- Optional, for a neighbourhood drill (about 14k features, not generalised):
--- CALL LOAD_GPKG_LAYER('@DASH_DEMO_DB.SALES.GEO_STAGE/wijkenbuurten_2025.gpkg', 'buurten', 'NL_RAW_GPKG_BUURTEN');
+-- CALL LOAD_GPKG_LAYER('@DASH_DEMO_DB.SALES.GEO_STAGE/wijkenbuurten_2025_v1.gpkg', 'buurten', 'NL_RAW_GPKG_BUURTEN');
 
 -- A3. RD New -> WGS84 -> GEOGRAPHY. ST_TRANSFORM uses static datum parameters
 --     (no RDNAPTRANS grid), which is accurate enough for maps, not for surveying.
@@ -252,8 +254,8 @@ CALL LOAD_PDOK_COLLECTION('https://api.pdok.nl/cbs/gebiedsindelingen/ogc/v1',
 
 -- Optional: municipalities WITH land/water split (Wijken en Buurten, not generalised),
 -- the API route to a real coastline:
--- CALL LOAD_PDOK_COLLECTION('https://api.pdok.nl/cbs/wijken-en-buurten-2025/ogc/v1',
---      'gemeenten', NULL, 'NL_RAW_PDOK_WB_GEMEENTEN');
+ CALL LOAD_PDOK_COLLECTION('https://api.pdok.nl/cbs/wijken-en-buurten-2025/ogc/v1',
+      'gemeenten', NULL, 'NL_RAW_PDOK_WB_GEMEENTEN');
 
 -- B4. GeoJSON (lon/lat) -> GEOGRAPHY
 DELETE FROM NL_AREA WHERE SOURCE IN ('PDOK_API', 'PDOK_API_WB');
@@ -267,12 +269,12 @@ SELECT 'PDOK_API', 'gemeente', p:statcode::VARCHAR, p:statnaam::VARCHAR,
        p:jaarcode::NUMBER, FALSE, TRY_TO_GEOGRAPHY(GEOJSON, TRUE), p
 FROM (SELECT PARSE_JSON(PROPS) AS p, GEOJSON FROM NL_RAW_PDOK_GEMEENTE);
 
--- Only if you loaded the optional Wijken en Buurten collection:
--- INSERT INTO NL_AREA (SOURCE, LEVEL, CODE, NAME, YEAR, IS_WATER, GEOG, PROPS)
--- SELECT 'PDOK_API_WB', 'gemeente', p:gemeentecode::VARCHAR, p:gemeentenaam::VARCHAR,
---        $NL_YEAR, COALESCE(p:water::VARCHAR = 'JA', FALSE), TRY_TO_GEOGRAPHY(GEOJSON, TRUE), p
--- FROM (SELECT PARSE_JSON(PROPS) AS p, GEOJSON FROM NL_RAW_PDOK_WB_GEMEENTEN)
--- WHERE COALESCE(p:water::VARCHAR, 'NEE') <> 'B';
+--Only if you loaded the optional Wijken en Buurten collection:
+ INSERT INTO NL_AREA (SOURCE, LEVEL, CODE, NAME, YEAR, IS_WATER, GEOG, PROPS)
+ SELECT 'PDOK_API_WB', 'gemeente', p:gemeentecode::VARCHAR, p:gemeentenaam::VARCHAR,
+        $NL_YEAR, COALESCE(p:water::VARCHAR = 'JA', FALSE), TRY_TO_GEOGRAPHY(GEOJSON, TRUE), p
+ FROM (SELECT PARSE_JSON(PROPS) AS p, GEOJSON FROM NL_RAW_PDOK_WB_GEMEENTEN)
+ WHERE COALESCE(p:water::VARCHAR, 'NEE') <> 'B';
 
 -- Compare what you loaded
 SELECT SOURCE, LEVEL, COUNT(DISTINCT CODE) AS AREAS, COUNT(*) AS FEATURES,
