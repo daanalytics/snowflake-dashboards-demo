@@ -235,6 +235,64 @@
           ]
         }
       ]
+    },
+    "geo_sv": {
+      "label": "Geography (SV)",
+      "levels": [
+        {
+          "id": "region",
+          "label": "Sales Region",
+          "key": {
+            "expr": "sales_region",
+            "type": "STRING"
+          },
+          "display": "sales_region",
+          "group_by": [
+            "sales_region"
+          ]
+        },
+        {
+          "id": "country",
+          "label": "Country",
+          "key": {
+            "expr": "country",
+            "type": "STRING"
+          },
+          "display": "country",
+          "group_by": [
+            "country"
+          ]
+        },
+        {
+          "id": "province",
+          "label": "Province",
+          "key": {
+            "expr": "province",
+            "type": "STRING"
+          },
+          "display": "province",
+          "group_by": [
+            "province"
+          ]
+        },
+        {
+          "id": "city",
+          "label": "City",
+          "key": {
+            "expr": "city",
+            "type": "STRING"
+          },
+          "display": "city",
+          "group_by": [
+            "city"
+          ]
+        }
+      ],
+      "default_values": [
+        {
+          "depth": 0
+        }
+      ]
     }
   },
   "spec_version": 2,
@@ -251,7 +309,11 @@
     "product_tree": {},
     "category_highlight": {},
     "geo_drill": {},
-    "chan_from_bar": {}
+    "chan_from_bar": {},
+    "sv_drill": {},
+    "sv_follow": {
+      "parent": "sv_drill"
+    }
   },
   "version": 2,
   "title": "DaAnalytics Sales Explorer",
@@ -435,6 +497,24 @@
           ]
         },
         {
+          "interactions": [
+            {
+              "trigger": "select",
+              "fields": [
+                "MONTH_START"
+              ],
+              "operator": "set_filter",
+              "targets": [
+                {
+                  "scope": "month_brush",
+                  "fields": [
+                    "MONTH_START"
+                  ],
+                  "filter": "month_start"
+                }
+              ]
+            }
+          ],
           "tile_id": "monthly-revenue",
           "title": "Net revenue by month",
           "description": "This year = SUM(NET_AMOUNT) in the selected dates. Previous year = SUM(NET_AMOUNT) of ORDER_DATE + 1 year in the selected dates, the SV_SALES net_revenue_ly definition.",
@@ -486,24 +566,6 @@
           },
           "datasources": [
             "ds-monthly"
-          ],
-          "interactions": [
-            {
-              "trigger": "select",
-              "fields": [
-                "MONTH_START"
-              ],
-              "operator": "set_filter",
-              "targets": [
-                {
-                  "scope": "month_brush",
-                  "fields": [
-                    "MONTH_START"
-                  ],
-                  "filter": "month_start"
-                }
-              ]
-            }
           ]
         },
         {
@@ -566,6 +628,26 @@
         },
         {
           "scope": "month_brush",
+          "interactions": [
+            {
+              "trigger": "select",
+              "fields": [
+                "DAY_NAME",
+                "YEAR_MONTH"
+              ],
+              "operator": "set_filter",
+              "targets": [
+                {
+                  "scope": "heat_cell",
+                  "fields": [
+                    "DAY_NAME",
+                    "YEAR_MONTH"
+                  ],
+                  "filter": "weekday_month"
+                }
+              ]
+            }
+          ],
           "tile_id": "revenue-heatmap",
           "title": "Net revenue by weekday and month",
           "type": "chart",
@@ -610,68 +692,10 @@
           },
           "datasources": [
             "ds-heatmap"
-          ],
-          "interactions": [
-            {
-              "trigger": "select",
-              "fields": [
-                "DAY_NAME",
-                "YEAR_MONTH"
-              ],
-              "operator": "set_filter",
-              "targets": [
-                {
-                  "scope": "heat_cell",
-                  "fields": [
-                    "DAY_NAME",
-                    "YEAR_MONTH"
-                  ],
-                  "filter": "weekday_month"
-                }
-              ]
-            }
           ]
         },
         {
-          "tile_id": "revenue-by-period",
-          "type": "chart",
-          "title": "Net revenue by period",
-          "datasources": [
-            "ds-period"
-          ],
           "scope": "time_drill",
-          "spec": {
-            "mark": "bar",
-            "encoding": {
-              "x": {
-                "field": "LEVEL_LABEL",
-                "type": "nominal",
-                "sort": null,
-                "title": "Period"
-              },
-              "y": {
-                "field": "REVENUE_EUR",
-                "type": "quantitative",
-                "title": "Net revenue (EUR)"
-              },
-              "tooltip": [
-                {
-                  "field": "LEVEL_LABEL",
-                  "type": "nominal"
-                },
-                {
-                  "field": "REVENUE_EUR",
-                  "type": "quantitative",
-                  "format": ",.0f"
-                },
-                {
-                  "field": "ORDERS",
-                  "type": "quantitative",
-                  "format": ","
-                }
-              ]
-            }
-          },
           "interactions": [
             {
               "trigger": "select",
@@ -709,6 +733,44 @@
                 }
               ]
             }
+          ],
+          "tile_id": "revenue-by-period",
+          "title": "Net revenue by period",
+          "type": "chart",
+          "spec": {
+            "mark": "bar",
+            "encoding": {
+              "x": {
+                "field": "LEVEL_LABEL",
+                "type": "nominal",
+                "sort": null,
+                "title": "Period"
+              },
+              "y": {
+                "field": "REVENUE_EUR",
+                "type": "quantitative",
+                "title": "Net revenue (EUR)"
+              },
+              "tooltip": [
+                {
+                  "field": "LEVEL_LABEL",
+                  "type": "nominal"
+                },
+                {
+                  "field": "REVENUE_EUR",
+                  "type": "quantitative",
+                  "format": ",.0f"
+                },
+                {
+                  "field": "ORDERS",
+                  "type": "quantitative",
+                  "format": ","
+                }
+              ]
+            }
+          },
+          "datasources": [
+            "ds-period"
           ]
         }
       ]
@@ -1835,6 +1897,356 @@
           }
         }
       ]
+    },
+    {
+      "tab_id": "sv-test",
+      "title": "Semantic view test",
+      "tiles": [
+        {
+          "tile_id": "sv-intro",
+          "type": "text",
+          "text": "**Semantic view test.** Every tile on this tab queries `DASH_DEMO_DB.SALES.SV_SALES` (native `FROM SV_SALES … AGG()`), not V_SALES. Click a region bar to drill and narrow the other tiles here; drag months on the monthly line to filter the Overview tiles."
+        },
+        {
+          "tile_id": "sv-kpi-net-revenue",
+          "type": "chart",
+          "title": "Net Revenue (SV)",
+          "datasources": [
+            "ds-sv-kpis"
+          ],
+          "scope": "sv_follow",
+          "spec": {
+            "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+            "data": {
+              "name": "values"
+            },
+            "usermeta": {
+              "snowflake": {
+                "chartType": "scorecard",
+                "scorecardConfig": {
+                  "currentColumn": "REVENUE_EUR",
+                  "labelField": "",
+                  "format": "decimal",
+                  "decimals": 0,
+                  "abbreviate": true,
+                  "deltaColorMode": "increasesBetter",
+                  "comparisonMode": "manual",
+                  "comparisonEnabled": false,
+                  "sparklineEnabled": false,
+                  "labelEnabled": false,
+                  "prefix": "€ "
+                }
+              }
+            }
+          }
+        },
+        {
+          "tile_id": "sv-kpi-gross-margin",
+          "type": "chart",
+          "title": "Gross Margin % (SV)",
+          "datasources": [
+            "ds-sv-kpis"
+          ],
+          "scope": "sv_follow",
+          "spec": {
+            "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+            "data": {
+              "name": "values"
+            },
+            "usermeta": {
+              "snowflake": {
+                "chartType": "scorecard",
+                "scorecardConfig": {
+                  "currentColumn": "MARGIN_PCT",
+                  "labelField": "",
+                  "format": "decimal",
+                  "decimals": 1,
+                  "abbreviate": false,
+                  "deltaColorMode": "increasesBetter",
+                  "comparisonMode": "manual",
+                  "comparisonEnabled": false,
+                  "sparklineEnabled": false,
+                  "labelEnabled": false,
+                  "suffix": "%"
+                }
+              }
+            }
+          }
+        },
+        {
+          "tile_id": "sv-kpi-orders",
+          "type": "chart",
+          "title": "Orders (SV)",
+          "datasources": [
+            "ds-sv-kpis"
+          ],
+          "scope": "sv_follow",
+          "spec": {
+            "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+            "data": {
+              "name": "values"
+            },
+            "usermeta": {
+              "snowflake": {
+                "chartType": "scorecard",
+                "scorecardConfig": {
+                  "currentColumn": "ORDERS",
+                  "labelField": "",
+                  "format": "decimal",
+                  "decimals": 0,
+                  "abbreviate": true,
+                  "deltaColorMode": "increasesBetter",
+                  "comparisonMode": "manual",
+                  "comparisonEnabled": false,
+                  "sparklineEnabled": false,
+                  "labelEnabled": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "tile_id": "sv-kpi-aov",
+          "type": "chart",
+          "title": "Avg Order Value (SV)",
+          "datasources": [
+            "ds-sv-kpis"
+          ],
+          "scope": "sv_follow",
+          "spec": {
+            "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+            "data": {
+              "name": "values"
+            },
+            "usermeta": {
+              "snowflake": {
+                "chartType": "scorecard",
+                "scorecardConfig": {
+                  "currentColumn": "AOV_EUR",
+                  "labelField": "",
+                  "format": "decimal",
+                  "decimals": 0,
+                  "abbreviate": false,
+                  "deltaColorMode": "increasesBetter",
+                  "comparisonMode": "manual",
+                  "comparisonEnabled": false,
+                  "sparklineEnabled": false,
+                  "labelEnabled": false,
+                  "prefix": "€ "
+                }
+              }
+            }
+          }
+        },
+        {
+          "tile_id": "sv-monthly",
+          "type": "chart",
+          "title": "Net revenue by month (SV)",
+          "datasources": [
+            "ds-sv-monthly"
+          ],
+          "scope": "sv_follow",
+          "spec": {
+            "mark": "line",
+            "encoding": {
+              "x": {
+                "field": "MONTH_START",
+                "type": "temporal",
+                "title": "Month"
+              },
+              "y": {
+                "field": "REVENUE_EUR",
+                "type": "quantitative",
+                "title": "Net revenue (EUR)"
+              },
+              "tooltip": [
+                {
+                  "field": "MONTH_START",
+                  "type": "temporal"
+                },
+                {
+                  "field": "REVENUE_EUR",
+                  "type": "quantitative",
+                  "format": ",.0f",
+                  "title": "Net revenue (EUR)"
+                }
+              ]
+            }
+          },
+          "interactions": [
+            {
+              "trigger": "select",
+              "fields": [
+                "MONTH_START"
+              ],
+              "operator": "set_filter",
+              "targets": [
+                {
+                  "fields": [
+                    "MONTH_START"
+                  ],
+                  "filter": "month_start"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tile_id": "sv-region-drill",
+          "type": "chart",
+          "title": "Net revenue by sales region (SV)",
+          "datasources": [
+            "ds-sv-region"
+          ],
+          "scope": "sv_drill",
+          "spec": {
+            "mark": "bar",
+            "encoding": {
+              "y": {
+                "field": "LEVEL_LABEL",
+                "type": "nominal",
+                "sort": "-x",
+                "title": "Geography"
+              },
+              "x": {
+                "field": "REVENUE_EUR",
+                "type": "quantitative",
+                "title": "Net revenue (EUR)"
+              },
+              "tooltip": [
+                {
+                  "field": "LEVEL_LABEL",
+                  "type": "nominal"
+                },
+                {
+                  "field": "REVENUE_EUR",
+                  "type": "quantitative",
+                  "format": ",.0f",
+                  "title": "Net revenue (EUR)"
+                },
+                {
+                  "field": "MARGIN_PCT",
+                  "type": "quantitative",
+                  "format": ".1f",
+                  "title": "Gross margin %"
+                }
+              ]
+            }
+          },
+          "interactions": [
+            {
+              "trigger": "select",
+              "fields": [
+                "LEVEL_KEY"
+              ],
+              "operator": "drill_down",
+              "targets": [
+                {
+                  "scope": "sv_drill",
+                  "fields": [
+                    "LEVEL_KEY"
+                  ],
+                  "hierarchy": "geo_sv"
+                }
+              ]
+            },
+            {
+              "trigger": "select_hierarchy_level",
+              "operator": "drill_up",
+              "targets": [
+                {
+                  "scope": "sv_drill",
+                  "hierarchy": "geo_sv"
+                }
+              ]
+            },
+            {
+              "trigger": "select_hierarchy_level",
+              "operator": "set_hierarchy_level",
+              "targets": [
+                {
+                  "scope": "sv_drill",
+                  "hierarchy": "geo_sv"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tile_id": "sv-ly-line",
+          "type": "chart",
+          "title": "Net revenue vs last year (SV)",
+          "description": "net_revenue and net_revenue_ly from SV_SALES; tooltip shows yoy_net_revenue_pct.",
+          "datasources": [
+            "ds-sv-ly"
+          ],
+          "scope": "sv_follow",
+          "spec": {
+            "transform": [
+              {
+                "fold": [
+                  "NET_REVENUE",
+                  "NET_REVENUE_LY"
+                ],
+                "as": [
+                  "SERIES",
+                  "VALUE"
+                ]
+              }
+            ],
+            "mark": "line",
+            "encoding": {
+              "x": {
+                "field": "MONTH_START",
+                "type": "temporal",
+                "title": "Month"
+              },
+              "y": {
+                "field": "VALUE",
+                "type": "quantitative",
+                "title": "Net revenue (EUR)"
+              },
+              "color": {
+                "field": "SERIES",
+                "type": "nominal",
+                "title": null,
+                "scale": {
+                  "domain": [
+                    "NET_REVENUE",
+                    "NET_REVENUE_LY"
+                  ],
+                  "range": [
+                    "#1f6fb4",
+                    "#a9c9e8"
+                  ]
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "MONTH_START",
+                  "type": "temporal"
+                },
+                {
+                  "field": "SERIES",
+                  "type": "nominal"
+                },
+                {
+                  "field": "VALUE",
+                  "type": "quantitative",
+                  "format": ",.0f",
+                  "title": "Net revenue (EUR)"
+                },
+                {
+                  "field": "YOY_PCT",
+                  "type": "quantitative",
+                  "format": ".1f",
+                  "title": "YoY %"
+                }
+              ]
+            }
+          }
+        }
+      ]
     }
   ],
   "filters": {
@@ -2115,6 +2527,59 @@
           "x": 6,
           "y": 13,
           "w": 6,
+          "h": 4
+        }
+      }
+    },
+    "sv-test": {
+      "meta": {},
+      "positions": {
+        "sv-intro": {
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 1
+        },
+        "sv-kpi-net-revenue": {
+          "x": 0,
+          "y": 1,
+          "w": 3,
+          "h": 2
+        },
+        "sv-kpi-gross-margin": {
+          "x": 3,
+          "y": 1,
+          "w": 3,
+          "h": 2
+        },
+        "sv-kpi-orders": {
+          "x": 6,
+          "y": 1,
+          "w": 3,
+          "h": 2
+        },
+        "sv-kpi-aov": {
+          "x": 9,
+          "y": 1,
+          "w": 3,
+          "h": 2
+        },
+        "sv-monthly": {
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "h": 4
+        },
+        "sv-region-drill": {
+          "x": 8,
+          "y": 3,
+          "w": 4,
+          "h": 4
+        },
+        "sv-ly-line": {
+          "x": 0,
+          "y": 7,
+          "w": 12,
           "h": 4
         }
       }
@@ -3093,6 +3558,187 @@
         },
         {
           "filter_id": "segment"
+        }
+      ]
+    },
+    "ds-sv-kpis": {
+      "type": "sql",
+      "columns": [
+        {
+          "name": "REVENUE_EUR",
+          "type": "NUMBER"
+        },
+        {
+          "name": "MARGIN_PCT",
+          "type": "NUMBER"
+        },
+        {
+          "name": "ORDERS",
+          "type": "NUMBER"
+        },
+        {
+          "name": "AOV_EUR",
+          "type": "NUMBER"
+        }
+      ],
+      "sql": "SELECT\n    AGG(net_revenue) AS REVENUE_EUR,\n    AGG(gross_margin_pct) AS MARGIN_PCT,\n    AGG(orders) AS ORDERS,\n    AGG(avg_order_value) AS AOV_EUR\nFROM DASH_DEMO_DB.SALES.SV_SALES\nWHERE\n    {{ filter('order_date') }}\n    AND {{ filter('location_region', 'sales_region') }}\n    AND {{ filter('location_country', 'country') }}\n    AND {{ filter('location_city', 'city') }}\n    AND {{ filter('category') }}\n    AND {{ filter('segment') }}\n    AND {{ filter('month_start', 'month') }}\n    AND {{ hierarchy_rows('geo_sv') }}",
+      "filter_bindings": [
+        {
+          "filter_id": "order_date"
+        },
+        {
+          "filter_id": "location_region"
+        },
+        {
+          "filter_id": "location_country"
+        },
+        {
+          "filter_id": "location_city"
+        },
+        {
+          "filter_id": "category"
+        },
+        {
+          "filter_id": "segment"
+        },
+        {
+          "filter_id": "month_start"
+        }
+      ],
+      "hierarchy_bindings": [
+        {
+          "hierarchy_id": "geo_sv"
+        }
+      ]
+    },
+    "ds-sv-monthly": {
+      "type": "sql",
+      "columns": [
+        {
+          "name": "MONTH_START",
+          "type": "DATE"
+        },
+        {
+          "name": "REVENUE_EUR",
+          "type": "NUMBER"
+        }
+      ],
+      "sql": "SELECT\n    month AS MONTH_START,\n    AGG(net_revenue) AS REVENUE_EUR\nFROM DASH_DEMO_DB.SALES.SV_SALES\nWHERE\n    {{ filter('order_date') }}\n    AND {{ filter('location_region', 'sales_region') }}\n    AND {{ filter('location_country', 'country') }}\n    AND {{ filter('location_city', 'city') }}\n    AND {{ filter('category') }}\n    AND {{ filter('segment') }}\n    AND {{ hierarchy_rows('geo_sv') }}\nGROUP BY\n    month\nORDER BY\n    month",
+      "filter_bindings": [
+        {
+          "filter_id": "order_date"
+        },
+        {
+          "filter_id": "location_region"
+        },
+        {
+          "filter_id": "location_country"
+        },
+        {
+          "filter_id": "location_city"
+        },
+        {
+          "filter_id": "category"
+        },
+        {
+          "filter_id": "segment"
+        }
+      ],
+      "hierarchy_bindings": [
+        {
+          "hierarchy_id": "geo_sv"
+        }
+      ]
+    },
+    "ds-sv-region": {
+      "type": "sql",
+      "columns": [
+        {
+          "name": "REVENUE_EUR",
+          "type": "NUMBER"
+        },
+        {
+          "name": "MARGIN_PCT",
+          "type": "NUMBER"
+        }
+      ],
+      "sql": "SELECT\n    {{ hierarchy_key('geo_sv') }},\n    AGG(net_revenue) AS REVENUE_EUR,\n    AGG(gross_margin_pct) AS MARGIN_PCT\nFROM DASH_DEMO_DB.SALES.SV_SALES\nWHERE\n    {{ filter('order_date') }}\n    AND {{ filter('location_region', 'sales_region') }}\n    AND {{ filter('location_country', 'country') }}\n    AND {{ filter('location_city', 'city') }}\n    AND {{ filter('category') }}\n    AND {{ filter('segment') }}\n    AND {{ filter('month_start', 'month') }}\n    AND {{ hierarchy_rows('geo_sv') }}\nGROUP BY\n    {{ hierarchy_key('geo_sv') }}\nORDER BY\n    REVENUE_EUR DESC",
+      "filter_bindings": [
+        {
+          "filter_id": "order_date"
+        },
+        {
+          "filter_id": "location_region"
+        },
+        {
+          "filter_id": "location_country"
+        },
+        {
+          "filter_id": "location_city"
+        },
+        {
+          "filter_id": "category"
+        },
+        {
+          "filter_id": "segment"
+        },
+        {
+          "filter_id": "month_start"
+        }
+      ],
+      "hierarchy_bindings": [
+        {
+          "hierarchy_id": "geo_sv"
+        }
+      ]
+    },
+    "ds-sv-ly": {
+      "type": "sql",
+      "columns": [
+        {
+          "name": "MONTH_START",
+          "type": "DATE"
+        },
+        {
+          "name": "NET_REVENUE",
+          "type": "NUMBER"
+        },
+        {
+          "name": "NET_REVENUE_LY",
+          "type": "NUMBER"
+        },
+        {
+          "name": "YOY_PCT",
+          "type": "NUMBER"
+        }
+      ],
+      "sql": "SELECT\n    month AS MONTH_START,\n    AGG(net_revenue) AS NET_REVENUE,\n    AGG(net_revenue_ly) AS NET_REVENUE_LY,\n    AGG(yoy_net_revenue_pct) AS YOY_PCT\nFROM DASH_DEMO_DB.SALES.SV_SALES\nWHERE\n    {{ filter('order_date') }}\n    AND {{ filter('location_region', 'sales_region') }}\n    AND {{ filter('location_country', 'country') }}\n    AND {{ filter('location_city', 'city') }}\n    AND {{ filter('category') }}\n    AND {{ filter('segment') }}\n    AND {{ filter('month_start', 'month') }}\n    AND {{ hierarchy_rows('geo_sv') }}\nGROUP BY\n    month\nORDER BY\n    month",
+      "filter_bindings": [
+        {
+          "filter_id": "order_date"
+        },
+        {
+          "filter_id": "location_region"
+        },
+        {
+          "filter_id": "location_country"
+        },
+        {
+          "filter_id": "location_city"
+        },
+        {
+          "filter_id": "category"
+        },
+        {
+          "filter_id": "segment"
+        },
+        {
+          "filter_id": "month_start"
+        }
+      ],
+      "hierarchy_bindings": [
+        {
+          "hierarchy_id": "geo_sv"
         }
       ]
     }

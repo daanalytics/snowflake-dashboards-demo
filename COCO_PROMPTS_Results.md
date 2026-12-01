@@ -1,6 +1,6 @@
 # Building "DaAnalytics Sales Explorer" with Cortex Code: what worked and what didn't
 
-A log of building a Snowflake dashboard (`.dash`) prompt by prompt with Cortex Code (CoCo) in Snowsight Workspaces, written as blog source material.
+A log of building a Snowflake dashboard (`DaAnalytics_Sales_Explorer.dash`) prompt by prompt with Cortex Code (CoCo) in Snowsight Workspaces, written as blog source material.
 Data: fictional European retailer, 2024-01-01 to 2026-10-31, EUR.
 Sources:
 - `DASH_DEMO_DB.SALES.V_SALES`: one wide view that every tile queries.
